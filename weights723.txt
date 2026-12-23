@@ -1,0 +1,6 @@
+26 {(): 1} no long line through the selected directions
+27 {(3,): 13} no long line through the selected directions
+28 {(2, 2, 2): 234} no long line through the selected directions
+29 {(2, 2, 2, 3): 936} no long line through the selected directions
+31 admissible repeated-pair counts []
+32 admissible repeated-pair counts [16]

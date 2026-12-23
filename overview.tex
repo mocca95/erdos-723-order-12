@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{RGB}{23,58,87}
+\definecolor{teal}{RGB}{0,101,96}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\newcommand{\entry}[2]{\par\medskip{\large\sffamily\bfseries\color{navy}#1}\par\nobreak #2\par}
+\renewcommand*{\HyperDestNameFilter}[1]{overview-#1}
+\begin{document}
+{\small\color{teal}\sffamily\bfseries ERD\H OS PROBLEM 723 \hfill RESEARCH NOTES \quad / \quad 23 DECEMBER 2026}
+\par{\color{teal}\rule{\textwidth}{1.2pt}}
+\bigskip
+
+{\huge\color{navy}\bfseries Four restrictions on a projective plane\\[4pt]of order twelve\par}
+\medskip
+{\large Tony Montero Canete}
+
+\bigskip
+\textbf{Partial results.} Must the order of every finite projective plane be a prime power? The first undecided order is 12. A plane of that order would have 157 points and 157 lines, with 13 points on each line and a unique line through each pair of points. These notes derive necessary conditions without assuming any nonidentity collineation. They leave the existence question open.
+
+\entry{I \quad Three parallel classes}{
+In any affine part, three directions cannot give a Latin square isotopic to a Moufang loop table. In particular this rules out every group table. A family of mutually orthogonal Latin squares of order 12 containing one such square has at most eight members.}
+
+\entry{II \quad Maximal arcs of degree three}{
+No Steiner triple system on 27 points of ternary rank at most 24 has a class cover. We verify all 2,624 rank-24 cases by exact search and use Tomar's result for the affine case. Hence such an arc in the plane must have rank 25 or 26.}
+
+\entry{III \quad Ternary supports}{
+Using II, any three independent ternary functions summing to zero on every line have combined support of size at least 30. Four independent functions require at least 32 points.}
+
+\entry{IV \quad Subplanes in a maximal arc of degree four}{
+Using Tomar's exclusion of three subplanes sharing a line inside the arc, we lower the upper bound on the number of order-three subplanes in that arc from fourteen to five.}
+
+\vfill
+{\color{teal}\rule{\textwidth}{0.7pt}}
+{\small
+The four notes have independent page and theorem numbering. Proofs, executable checks, the search certificate and review notes are available at
+\url{https://github.com/mocca95/erdos-723-order-12}.\par
+OpenAI Codex (GPT-6) developed and wrote the arguments and programs at the named submitter's request. Separate Codex agents performed adversarial checks. No external referee decision or personal verification by the submitter is claimed.\par}
+\end{document}

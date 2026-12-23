@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Subplanes in a maximal arc of degree four at order twelve}
+\author{Tony Montero Canete}
+\date{23 December 2026}
+\renewcommand*{\HyperDestNameFilter}[1]{planes723-#1}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a projective plane of order 12 a maximal arc of degree 4 contains at most five subplanes of order 3. This computer-assisted bound uses the exclusion by Tomar of three such subplanes sharing a line. The search has two initial configurations. In either configuration each completion to a Steiner design either forces a forbidden pencil or has two disjoint blocks in no common spread.
+\end{abstract}
+
+\section{Designs on forty points}
+
+Let $K$ be a maximal arc of degree 4 in a projective plane of order 12. Thus $K$ is nonempty and every line meets it in zero or four points. Its secants cut out a Steiner design $S(2,4,40)$, as the 13 lines through a point of $K$ each account for three other points. There are 130 blocks. A \emph{plane} in this design means a 13-point subset closed under joining pairs by blocks. Its induced design is $S(2,4,13)$, a projective plane of order 3. Conversely, every subplane of order 3 with point set in $K$ gives such a subset, since four points already exhaust its intersection with a secant.
+
+Every block meets every plane in one or four points. Indeed, the 13 internal blocks use four of the 13 blocks through each point of the plane. The other $13\cdot9=117$ blocks through those points are all distinct, so account for all remaining blocks. Hence distinct planes meet in a block. Their intersection is closed and meets all lines of either plane, so it contains at least two points and therefore a line. A further point off the line would generate the entire plane by joining it to each point of that line.
+
+We use the following two restrictions.
+\begin{enumerate}
+\item[(P)] No three planes share a block.
+\item[(S)] Any two disjoint blocks lie together in a spread, a partition of the 40 points into ten blocks.
+\end{enumerate}
+For (P) we invoke Tomar's Theorem A \cite{Tomar}. To see that the arc there is precisely $K$, fix one plane in $K$. Its 13 lines each have nine further points in the ambient projective plane, all distinct because those lines meet inside the plane. The remaining $157-13-13\cdot9=27$ points are exactly the other points of $K$. Condition (S) follows since the ambient lines of disjoint blocks meet off $K$ and the secants through their intersection partition $K$.
+
+\begin{theorem}
+An $S(2,4,40)$ satisfying (P) and (S) has at most five planes. Consequently, in a projective plane of order 12 every maximal arc of degree 4 contains at most five subplanes of order 3.
+\end{theorem}
+The conclusion for arcs improves the upper bound 14 in \cite[Theorem A]{Tomar}. As with that bound, there is no assumption of symmetry, and the argument does not decide existence of the ambient plane.
+\section{Two initial configurations}
+
+Suppose there are six planes $P_0,\ldots,P_5$. By (P) each triple meets in exactly one point, because any two distinct lines in one plane meet in one point. No point $p$ is in five planes. Indeed, in a family of five through $p$, the four lines through $p$ of each plane are shared, one with each other plane. Every point other than $p$ is therefore on zero or two members of this family. A block avoiding $p$ and internal to none of the five exists, since at most $13+5\cdot9$ blocks are excluded. The sum of multiplicities over this block must be five, an impossibility.
+
+Write $M(x)=\{i:x\in P_i\}$. Distinct four-element memberships cannot share three indices. Their complements in $\{0,\ldots,5\}$ are therefore pairwise disjoint pairs, with number $d\le3$. Each index $i$ occurs in a four-element membership. Otherwise the five intersection lines of $P_i$ with the other planes would have no three concurrent. In a plane of order 3 such a family of five lines is impossible. Each of the four points on each chosen line would lie on two chosen lines, so any unchosen line would meet the five lines with total multiplicity both even and odd. Thus $d\ge2$.
+
+Up to renumbering, omit the pairs $\{0,1\},\{2,3\}$ and also $\{4,5\}$ if $d=3$. For $s\subseteq\{0,\ldots,5\}$ let $m(s)$ count the points with $M(x)=s$. The selected four-element sets each have multiplicity one, and larger sets do not occur. For $|s|\le3$ use
+\[
+ m(s)=a_{|s|}-\sum_{t\supsetneq s}m(t),\qquad
+ (a_0,a_1,a_2,a_3)=(40,13,4,1).
+\]
+This determines the 40 labels, including repetitions, in both cases.
+
+\section{Finite verification}
+
+Form all four-point subsets $B$ such that $|B\cap P_i|\in\{1,4\}$ for every $i$. Enumerate exact covers of the 780 unordered pairs of points by the six pairs of each candidate block. Branch on an uncovered pair with the fewest available candidates, trying blocks containing that pair and deleting every candidate with a repeated pair. Zero alternatives ends a branch. It suffices to take the first singleton choice even if a zero column later exists.
+
+There is one symmetry reduction. Points are ordered. Two points are tied if they have equal membership and appear together or both fail to appear in every block chosen so far. For pivot pair $e$, skip a candidate $B$ containing $v\notin e$ if some smaller tied point $u$ lies outside $B$. Swapping $u$ and $v$ fixes the selected blocks, the six planes and $e$, and replaces $B$ by a lexicographically smaller choice. Thus if a completion satisfying (P) and (S) exists at this node, its orbit provides one taking a choice that is retained. The program can visit isomorphic designs repeatedly.
+
+For each completed design we use these tests in order.
+\begin{enumerate}
+\item For each selected pair of planes put $L=P_i\cap P_j$ and $R=K\setminus(P_i\cup P_j)$. The blocks meeting $L$ through $x\in R$ join $x$ to eight distinct neighbours in $R$, two for each point of $L$, since those blocks meet each plane only at that point. Take the least $x$ of $R$ and let $C$ be $x$ and its eight neighbours. If no block meeting $L$ joins $C$ to $R\setminus C$, the induced graph on $C$ is 8-regular on nine vertices, hence complete. Then $L\cup C$ is closed: a block joining a point of $C$ to $L$ stays inside, as does a block joining two points of $C$ by completeness. This is a third plane on $L$, violating (P).
+\item For each disjoint pair of blocks, test whether the other 32 points can be partitioned into blocks. Choose a remaining point, try each block through it contained in the remainder, and recurse after removing that block. The empty remainder succeeds. Failure for even one pair violates (S).
+\end{enumerate}
+
+Run \texttt{c++ -O3 -std=c++17 planes723.cpp -o planes723} and then \texttt{./planes723} with GCC or Clang. Each row gives the candidate count, the number of completed search branches and their first reason for rejection.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & Candidates & Completions & (P) & (S) & Left \\
+\midrule
+2 & 536 & 808448 & 319916 & 488532 & 0 \\
+3 & 548 & 1017856 & 386168 & 631688 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+No case survives. This proves the theorem. \hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Subplanes of order 3 and maximal arcs in projective planes of order 12}, Hexagon 2611.00389v1 (2026), Theorem A and Corollary 7.7.
+\url{https://hexagonmath.org/pdf/2611.00389v1}.
+\end{thebibliography}
+\end{document}

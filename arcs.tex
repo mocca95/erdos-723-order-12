@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_3}
+\title{Class covers of Steiner triple systems of order 27\\and ternary rank at most 24}
+\author{Tony Montero Canete}
+\date{23 December 2026}
+\renewcommand*{\HyperDestNameFilter}[1]{arcs-#1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the low-rank case of Tomar's class-cover conjecture by an exhaustive computation on all 2,624 isomorphism types of ternary rank 24, together with Tomar's theorem for the affine case. The computation has a separate checker for the negative certificates. In a projective plane of order 12 every maximal arc of degree three would therefore have ternary rank 25 or 26 and at most one partition into three subsystems of order nine.
+\end{abstract}
+
+\section{The geometric condition}
+
+In a Steiner triple system on 27 points each pair belongs to exactly one triple, also called a block. Its ternary rank is the rank of the block-by-point incidence matrix over $\F$. A parallel class partitions the points into nine blocks. A \emph{class cover} is a set of parallel classes in which every unordered pair of disjoint blocks occurs together exactly once. Tomar \cite[Conjecture 8.4]{T} asks whether all such covers are impossible. Song \cite[Section 6]{S} treats a sample of 60 systems and disproves a stronger conjecture about separate resolutions at each block. We test the simultaneous condition.
+
+\begin{theorem}
+No Steiner triple system of order 27 and ternary rank at most 24 admits a class cover.
+\end{theorem}
+
+\begin{corollary}
+In a projective plane of order 12 let $A$ be a nonempty point set meeting each line in zero or three points. Then $|A|=27$, its induced triple system has ternary rank 25 or 26, and there is at most one unordered partition of $A$ into three subsystems of order nine.
+\end{corollary}
+
+\begin{proof}
+The 13 lines through a point of $A$ give $1+13\cdot2$ points. Secants induce a triple system. At each point off $A$ the secants cut out a parallel class. The lines of disjoint triples meet in precisely one such point. This gives a class cover and thus the lower bound. The constant function lies in the kernel, giving the upper bound. Any partition into three subsystems gives a kernel vector by labelling the parts $0,1,2$. Every triple stays within a part or meets each part once. Two different partitions give vectors independent modulo constants, contradicting the rank bound.
+\end{proof}
+
+\section{A small family of equations}
+
+We recall the description underlying the classification in \cite{J}, to make the enumeration self-contained. In rank at most 24 the incidence kernel contains two functions independent modulo the constants. Use these as coordinates of a map $f$ from the points into $\F^2$. The images of every triple sum to zero. The image contains three noncollinear points by independence and is closed under completing a pair of distinct points to a line. Hence it is the entire affine plane. Indeed after an affine transformation it contains $0,e_1,e_2$, hence also their negatives and all sums of signed unit vectors.
+
+The fibres have the same size. Fix a point above $a$. Taking the third point with it bijects the fibres over $b$ and $-a-b$ whenever $b\ne a$. This compares every two distinct fibres. Thus each fibre has three points and forms a block. Label its points by $x\in\F$. Over any base line $\{i,j,k\}$ the triples meeting three fibres give a Latin square of order three. Every such square is specified by
+\[
+  x_i+s_L x_j+t_L x_k=b_L,\qquad
+  s_L,t_L\in\{1,-1\},\quad b_L\in\F.
+\]
+Indeed there are twelve distinct equations, all Latin, and there are only $6\cdot2=12$ squares since the second row is a derangement of the first and determines the third. Conversely these equations over the twelve lines, with the nine fibres, give exactly the required pair property.
+
+Number the base points $3u+v$ for $(u,v)\in\F^2$ using residues $0,1,2$ and order both the entries of a line and the list of lines lexicographically. The first four lines contain point zero. Negating individual fibre coordinates away from zero makes all coefficients on these lines positive, since each other point occurs on one such line. The sixteen other signs are free. Store them in an integer $w$ with bit $2(\ell-4)$ indicating a negative $s_L$ and the next bit a negative $t_L$ on line $\ell$, numbered from zero.
+
+\paragraph{Orbit enumeration.}
+The program \texttt{generate.cpp} tests all $9!$ base permutations for line preservation. For each of the 432 that pass, permute the coefficients, normalize the four lines through zero as above, and multiply each equation by the sign making its first coefficient positive. These operations carry the constants along by a signed permutation. There are 191 resulting sign orbits. For a fixed sign representative let $M$ be the $12\times9$ coefficient matrix. Fibre translations add $M h$ to the right side for arbitrary $h\in\F^9$. Enumerate the quotient by this image using elimination. Within the quotient take one representative under the signed permutations from the base stabilizer and simultaneous negation of all coordinates. This last operation accounts for the arbitrary sign at point zero. These reductions only identify isomorphic triple systems.
+
+The resulting 2,625 systems include the all-positive homogeneous system $w=0$, $b=0$. This is $\mathrm{AG}(3,3)$, since the triples are exactly the distinct points whose vector sum is zero. It has no class cover by Tomar \cite[Theorem 5.3]{T}. We use that external computer-assisted result only for this one case. The other 2,624 systems have rank 24, also checked directly below.
+
+\section{An exact test with negative certificates}
+
+There are 117 blocks. Each is disjoint from $117-1-3\cdot12=80$ others. Thus there are 4,680 pairs to cover. Enumerate all parallel classes by repeatedly taking a block on the least unused point disjoint from all blocks already chosen. This recursion takes exactly one path to each partition. Each parallel class covers 36 pairs, so a solution requires 130 classes.
+
+In \texttt{cover.cpp} the live classes at a search node are exactly the ones disjoint in \emph{pair coverage} from the classes already selected. Choose an uncovered pair of smallest live frequency and try all live classes covering it. Adding one class deletes all classes sharing any of its 36 pairs. If the frequency of an uncovered pair reaches zero, the branch fails immediately. This is exhaustive since in any completion a unique class covers the chosen pair.
+
+\paragraph{Certificate semantics.}
+A node records just one uncovered pair. The children, in order, correspond to \emph{all} classes covering this pair and repeating no previously covered pair. A leaf must exhibit a pair with no admissible class. At a complete solution no uncovered pair could be recorded. Thus a successful traversal proves infeasibility by induction on the tree, irrespective of how pivots were selected. Nodes are recorded in preorder. The checker \texttt{verify.cpp} maintains only an array of covered pairs for the path and builds the child list from scratch using the classes through the specified pair.
+
+For reproducibility, the fibres come first in base order. Then come the triples above each base line in increasing order of $(x_i,x_j)$. Pair numbers start at one, ordered by larger then smaller block index, skipping intersecting pairs. The order of classes is the recursive enumeration above, with candidate blocks in increasing index order. File \texttt{counts.txt} gives $w$, the twelve ternary digits of $b$, the number of parallel classes, the number of certificate nodes and the maximum depth with root at depth zero. The corresponding lines in the compressed pivot file give the node labels. See the repository for extraction and verification commands.
+
+\paragraph{Independent coverage check.}
+For each block collect the 80 numbers of parallel classes containing it together with each disjoint partner. Sort this list, then sort the 117 lists. This is an isomorphism invariant. The checker compares these arrays exactly and verifies ranks by elimination. All 2,624 arrays are distinct. Hence, using the count in \cite{J}, one can also check exhaustiveness for rank 24 without the orbit generator. For rank at most 23 there is also a short direct argument. Choose three kernel functions independent modulo the constants. The image in $\F^3$ spans affinely and is closed under $(x,y)\mapsto -x-y$, including $x=y$. Translate to include zero. The image is then closed under negation and addition, hence is the entire space. The 27 points map bijectively and all blocks become affine lines. The checks give \textbf{5,898,607} nodes in total and zero survivors, completing the proof of Theorem~1. \hfill$\square$
+
+\paragraph{Scope.}
+The theorem does not force an arc to exist, or rule out systems of rank 25 or 26. The proof does not decide the existence of a plane of order 12 or the prime-power conjecture. The repository records the use of AI and the scope of review.
+
+\begin{thebibliography}{9}
+\bibitem{J} D. Jungnickel, S. S. Magliveras, V. D. Tonchev and A. Wassermann,
+\href{https://doi.org/10.1007/s10623-018-0502-5}{The classification of Steiner triple systems on 27 points with 3-rank 24}, Des. Codes Cryptogr. \textbf{87} (2019), 831--839.
+\bibitem{S} X. Song, \href{https://hexagonmath.org/pdf/2612.00401v1}{Residual resolvability and fractional class covers in Steiner triple systems of order 27}, Hexagon 2612.00401v1 (2026).
+\bibitem{T} T. S. Tomar, \href{https://hexagonmath.org/pdf/2611.00389v1}{Subplanes of order 3 and maximal arcs in projective planes of order 12}, Hexagon 2611.00389v1 (2026).
+\end{thebibliography}
+\end{document}

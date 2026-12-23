@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.82in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Group and Moufang loop tables in orthogonal families of order twelve}
+\author{Tony Montero Canete}
+\date{23 December 2026\vspace{-1em}}
+\renewcommand*{\HyperDestNameFilter}[1]{latin723-#1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A computer-assisted obstruction to an affine plane of order 12 is obtained
+by examining just two pencils of lines after prescribing three parallel
+classes. The restriction concerns the Latin square induced by the three
+classes and assumes no collineations of the plane. Section 6 extends the exclusion to Moufang loops. The general existence
+question at order 12 and Erd\H{o}s problem 723 remain open.
+\end{abstract}
+
+\section{The restriction}
+Three distinct parallel classes in an affine plane define a Latin square.
+The lines of the first two classes index rows and columns. Label a cell
+by the line of the third class through the corresponding point.
+A square is \emph{isotopic} to a group table if independent permutations
+of the rows, columns and labels turn it into such a table.
+
+\begin{theorem}\label{main}
+In an affine plane of order 12, no three distinct parallel classes
+induce a Latin square isotopic to a group table.
+\end{theorem}
+
+This is a restriction on every affine part of a hypothetical projective
+plane of order 12. It includes a test in which only a single square is
+prescribed, with no restriction on the algebraic form of the remaining
+squares. Baumert and Hall \cite{BH} excluded a group of elations of
+order 12. Here the relabellings used in the search preserve the three
+prescribed classes as a set. They can transport the remaining lines to
+a different completion.
+
+\begin{corollary}
+A family of mutually orthogonal Latin squares of order 12 containing a
+square isotopic to a group table has size at most eight.
+\end{corollary}
+\begin{proof}
+Choose nine members including that square if possible. Their symbol
+classes together with rows and columns give an order-12 net of degree
+$11$ and deficiency $d=13-11=2$. By the corollary to Theorem 4.3 of
+Bruck \cite{B}, this net extends to an affine plane, since
+$12>p(1)=4$ in his notation. This contradicts Theorem~\ref{main}.
+\end{proof}
+
+\begin{corollary}
+Let $M$ be the $36$-by-$144$ incidence matrix of the three parallel
+classes and the affine points. For a hypothetical plane of order 12,
+the ranks of each such matrix obey
+\[
+  \operatorname{rank}_{2} M\ge 33
+  \quad\text{or}\quad
+  \operatorname{rank}_{3} M=34 .
+\]
+\end{corollary}
+\begin{proof}
+Over either field, dependencies among the rows are assignments
+$f(i)+g(j)=h(L(i,j))$ on the Latin square $L$ (take the negatives of
+the third set of coefficients). Constant assignments give a subspace
+of dimension two, so each rank is at most 34. Normalize at a fixed
+cell $(i_0,j_0)$ by subtracting constants to set
+$f(i_0)=g(j_0)=0$. If both alternatives fail, choose two independent
+normalized binary assignments and one nonzero normalized ternary
+assignment. Combined, they give the same displayed relation with
+values in $H=C_2^2\times C_3$. The row $i_0$ and column $j_0$ show
+that $f,g,h$ have the same image $K$. This image contains zero and
+is closed under addition, hence is a subgroup of $H$. Its ternary
+projection is nonzero and its binary projection has dimension two,
+since otherwise a nontrivial binary linear combination would vanish
+on all three images. Thus $|K|$ is divisible by both three and four,
+so $K=H$. This makes all three assignments bijective and $L$ isotopic
+to the table of $H$, contrary to Theorem~\ref{main}.
+\end{proof}
+
+\section{Reduction to three groups}
+Suppose the given square is the table of a group $G$ of order 12 with
+identity $e$. Each of the remaining ten parallel classes consists of
+\emph{transversals}, sets containing one cell from each row, each column
+and each symbol class. No such transversal exists if $G$ has a quotient
+$C_4$. Indeed each of the row, column and symbol lists projects to three
+copies of $C_4$, with sum $2$ modulo four. But the sum for the symbol list
+is also the sum for the rows plus that for the columns, which is zero.
+
+By Sylow's theorems, the number of Sylow 3-subgroups is one or four.
+In the latter case the action by conjugation on the four subgroups has
+trivial kernel, since each normalizer has order three and two such
+normalizers intersect trivially. Hence $G$ is the index-two subgroup
+$A_4$ of $S_4$ (transpositions are conjugate and generate $S_4$).
+In the former case $G=C_3\rtimes P$ for a Sylow 2-subgroup $P$ of order
+four. We have excluded cyclic $P$. For $P=V_4=C_2^2$, the action on
+$C_3$ is either trivial, giving $V_4\times C_3$, or has kernel of order
+two, giving $S_3\times C_2$. The latter is the dihedral group $D_{12}$
+of order 12, since inversion on $C_3$ and the identity on $C_2$
+together invert $C_6$.
+
+\section{The two pencils}
+Put $p=(e,e)$ and let $\mathcal T$ be the set of transversals through
+$p$. They have the form $\{(x,t(x)):x\in G\}$, where $t(e)=e$ and
+both $x\mapsto t(x)$ and $x\mapsto xt(x)$ are permutations.
+After deleting $p$ each such transversal is an 11-subset of
+\[
+ U=\{(x,y):x\ne e,\ y\ne e,\ xy\ne e\},\qquad |U|=110.
+\]
+We call ten members of $\mathcal T$ forming an exact cover of $U$
+after this deletion a \emph{pencil}. The ten new lines through $p$ in
+a completion give a pencil, since all other points outside $U$ already
+lie on a prescribed line through $p$.
+
+For $h\ne e$ let $S_h(x,y)=(x,yh)$. This map sends rows to rows,
+columns to columns and symbols $z$ to $zh$. It sends $p$ to
+$q=(e,h)$, so all candidates for the ten new lines through $q$ have
+the form $S_h(\mathcal Q)$ for some pencil $\mathcal Q$ at $p$.
+Since $p,q$ share a row, their two sets of new lines have no common
+line. Consequently a necessary condition on a pencil $\mathcal P$
+at $p$ is the existence of a pencil $\mathcal Q$ satisfying
+\[
+   |T\cap S_h(W)|\le 1
+   \quad\text{for every }T\in\mathcal P,\ W\in\mathcal Q .
+   \tag{1}
+\]
+Only one value of $h$ will be required for each group.
+
+\section{Normalizations}
+Represent a cell by a triple $(x,y,z)$ with $xyz=e$, using the inverse
+of its symbol for $z$. The following operations preserve the three
+directions as an unordered set.
+\begin{enumerate}
+\item Choose a point $(a,b)$ of a transversal. Send
+$(x,y)$ to $(a^{-1}x,yb^{-1})$. This moves $(a,b)$ to $p$, and the
+symbol $xy$ becomes $a^{-1}xyb^{-1}$.
+\item Permute the three coordinates. For an odd permutation invert all
+three entries as well. This preserves $xyz=e$ by cyclic rotation or
+by reversing and inverting a product.
+\item Apply any group automorphism to each coordinate.
+\end{enumerate}
+All three operations are invertible. Applying them to all points and
+lines therefore sends any completion to a completion.
+
+Generate $\mathcal T$ in lexicographic order on $t$. Repeatedly take
+the first unused $T$ and form its block from all outputs of the three
+successive operations, allowing all choices in each step. The first
+operation uses points of $T$, so every output is through $p$.
+The program verifies that these blocks partition $\mathcal T$.
+Order the blocks by decreasing size, breaking ties by lexicographic
+order of their least element $T_r$.
+
+\begin{lemma}
+If a completion exists, there is a block index $r$ and a pencil
+$\mathcal P$ containing $T_r$, using only blocks of indices at least
+$r$, and satisfying (1).
+\end{lemma}
+\begin{proof}
+Minimize $r$ over all completions and all new lines through $p$ in them.
+A line attaining this minimum can be taken to $T_r$ by the inverse of
+the operations that produced it from the block representative.
+Apply that inverse to the whole completion. The resulting lines
+through $p$ again form a pencil, now containing $T_r$, and its other
+lines have index at least $r$ by the global minimum. The new lines
+through $q$ supply (1).
+\end{proof}
+
+\section{Finite verification}
+The attached programs \texttt{latin723.py} and \texttt{latin723.c}
+execute the following exhaustive test. Label $e$ by 0 and choose
+$h$ with label 1. For $D_{12}$ the label $i+6j$ denotes $r^is^j$ with
+$r^6=s^2=e$ and $srs=r^{-1}$. In the two remaining cases the label
+$u+4j$ denotes $(u,j)$ in $V_4\rtimes C_3$, using two-bit addition
+for $V_4$. A generator of $C_3$ acts by $(1\,2\,3)$ for $A_4$ and
+trivially for $V_4\times C_3$.
+
+The generator extends the permutation $t$ one row at a time, trying
+every unused column whose product with the row is an unused symbol.
+It obtains the automorphisms by trying all images of a generating pair
+and testing bijectivity and the multiplication table. For each block
+$r$, choose $T_r$ as the first line and keep all disjoint options off
+$p$ in blocks of index at least $r$. Enumerate exact covers of the
+remaining cells. At each complete first pencil filter \emph{all} of
+$\mathcal T$ by (1), and check the survivors for an exact cover of $U$.
+
+Both searches pick a remaining cell with fewest available lines and
+branch on every line containing it, deleting the cells of that line
+and all intersecting options. A branch fails when a cell has no option
+or fewer lines remain than are needed. Every exact cover chooses
+precisely one of the branches, so induction on the number of remaining
+cells proves that the search is exhaustive. The second search may stop
+on finding its first cover. Bit masks store the 11 cells per candidate
+after deleting $p$, and the precomputed compatibility bits compare all
+rows except the first, where $p$ and $q$ differ.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$G$ & $|\mathcal T|$ & Blocks & First pencils tested & Passing (1)\\
+\midrule
+$A_4$ & 3,840 & 9 & 45 & 0\\
+$D_{12}$ & 6,336 & 23 & 2,646 & 0\\
+$V_4\times C_3$ & 16,512 & 52 & 9,279,871 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first-pencil counts sum the searches over the blocks. They do
+not enumerate isomorphism classes. Zero survivors for each group
+prove Theorem~\ref{main} by the lemma.
+
+To reproduce the test with Python 3 and a C compiler supporting
+unsigned 128-bit arithmetic, run
+\begin{verbatim}
+cc -std=c11 -O3 latin723.c -o latin723
+python3 latin723.py
+\end{verbatim}
+The optional arguments \texttt{A4}, \texttt{D12} and \texttt{V4xC3}
+select individual groups.
+
+
+As a positive control, run \texttt{python3 latin723\_control.py}.
+For $A_4$, fix the transversal
+\[(0,2,3,1,4,5,6,7,9,8,11,10)\]
+in row order and allow every
+other candidate without the block restriction. Exactly one of the
+720 first pencils tested now has a partner satisfying (1). The control
+recovers a partner by a separate search and checks both pencils
+directly. A pair of pencils alone need not extend to an affine plane.
+
+\section{An extension to Moufang loops}
+A loop is a Latin square operation with a two-sided identity. It is
+Moufang if $(xy)(zx)=x((yz)x)$ holds for every $x,y,z$.
+Theorem~\ref{main} and the eight-square bound still hold if
+we replace group tables by tables of Moufang loops.
+
+By the theorem of Chein and Pflugfelder, recalled in
+\href{https://arxiv.org/abs/math/0701706}{P.~Vojt\v{e}chovsk\'y,
+\emph{The smallest Moufang loop revisited}}, there is a unique
+nonassociative Moufang loop of order 12 up to isomorphism.
+Use the following table on the disjoint union of $S_3$ and $S_3u$.
+For $a,b\in S_3$, multiply within $S_3$ as usual and put
+\[
+ a(bu)=(ba)u,\qquad (au)b=(ab^{-1})u,\qquad (au)(bu)=b^{-1}a.
+\]
+We label $r^is^j$ by $i+3j$ for $0\le i<3$, $0\le j<2$,
+where $r^3=s^2=e$ and $srs=r^{-1}$. Add six to label $r^is^ju$.
+The program verifies the Latin, identity and Moufang conditions
+and tests for failure of associativity. For example, in these labels
+$(1\cdot3)\cdot6=10$ whereas $1\cdot(3\cdot6)=11$.
+
+The same two-pencil test works with the following relabellings.
+For every $a$ define the three maps
+$F_0(x)=ax$, $F_1(x)=xa$, $F_2(x)=(a^{-1}x)a^{-1}$.
+Try $(x,y)\mapsto(F_i(x),F_{i+1}(y))$ for each $i$ modulo three.
+Also try the coordinate permutations with inversion for odd
+permutations used above, now applied to $(x,y,(xy)^{-1})$.
+The program directly checks that each map permutes the 144 cells
+and preserves the set of 36 prescribed lines. Thus these operations
+transport completions without any assumption of associativity.
+
+For a transversal through $p$ take its orbit under these maps
+by repeated application until closed, keeping for the block just
+the members through $p$. Use the same block ordering as before.
+For the second pencil use the first composition of two of the
+36 maps of the form $(F_i,F_{i+1})$ that sends $p$ to $(0,3)$,
+trying each map in increasing order of $(a,i)$ and the first-applied
+map in the outer loop. This composition permutes rows and columns
+separately. Condition (1) now uses this map in place of $S_h$.
+The proof of the lemma is unchanged.
+
+There are 5,616 transversals through $p$. The block sizes and
+first-pencil counts in order are
+\[
+\begin{array}{lrrrrrrrrrr}
+\text{Size}&1296&1296&1296&432&432&432&216&162&48&6\\
+\text{Pencils}&1586&193&42&0&5&5&0&0&0&0 .
+\end{array}
+\]
+None of these 1,831 pencils
+passes the compatibility test, proving the extension. Run
+\begin{verbatim}
+cc -std=c11 -O3 latin723_moufang.c -o latin723_moufang
+python3 latin723_moufang.py
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{BH} L. Baumert and M. Hall, Jr.,
+\href{https://doi.org/10.1016/0097-3165(73)90002-2}{Nonexistence of certain planes
+of order 10 and 12}, J. Combin. Theory Ser. A \textbf{14} (1973), 273--280.
+\bibitem{B} R. H. Bruck,
+\href{https://msp.org/pjm/1963/13-2/pjm-v13-n2-p05-p.pdf}{Finite nets.
+II. Uniqueness and imbedding}, Pacific J. Math. \textbf{13} (1963), 421--457.
+\end{thebibliography}
+\end{document}

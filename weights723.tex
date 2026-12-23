@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.82in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Small supports in the ternary dual code of a plane of order 12}
+\author{Tony Montero Canete}
+\date{23 December 2026\vspace{-1em}}
+\renewcommand*{\HyperDestNameFilter}[1]{weights723-#1}
+\begin{document}
+\maketitle
+Let $\Pi$ be a projective plane of order 12 and $D$ the space of
+functions from its 157 points to $\F$ with sum zero on every line.
+Let $d_i$ be the smallest size of the union of the supports of the
+words in an $i$-dimensional subspace of $D$. We use the following
+explicit hypothesis.
+\begin{quote}
+(H) No maximal arc of degree 3 in $\Pi$ has a Steiner triple system
+of ternary rank at most 24.
+\end{quote}
+Here rank refers to the incidence matrix of the triples restricted
+to the arc. For the computational input implying (H), see Theorem 1
+of the companion paper \emph{Class covers of Steiner triple systems
+of order 27 and ternary rank at most 24} (\texttt{arcs.tex}).
+The connection is direct. Through each point off such an arc, the
+secants partition the arc into triples. Any two disjoint triples lie
+together in exactly one such partition, since their lines meet off the arc.
+
+\begin{theorem}
+Under (H) one has $d_3\ge30$ and $d_4\ge32$. If $d_4=32$, a
+generator matrix of any attaining subspace has, after deletion of zero
+columns, exactly sixteen projective column directions, each twice.
+Its forty projective words consist of sixteen of weight 18 and
+twenty-four of weight 24.
+\end{theorem}
+
+\section*{Individual words}
+The ternary code of a plane of order 12 was studied by Hall and
+Wilkinson~\cite{HW}. We include the elementary small-weight arguments
+needed here, without claiming their priority.
+
+\begin{lemma}
+Every nonzero word of $D$ has weight divisible by three, at least 18,
+and different from 21. A word of weight 18 meets each line in at most
+three nonzero positions.
+\end{lemma}
+\begin{proof}
+Write $A$ for the incidence matrix with rows indexed by lines.
+Over the integers $AA^t=12I+J$, so $|\det A|=13\cdot12^{78}$.
+The ternary rank $r$ is at least 79, since an integral matrix
+of rank $r$ modulo three has determinant divisible by $3^{157-r}$
+(by row reduction modulo three). The differences of rows span an
+$(r-1)$-dimensional subspace of $D$, as the rows all have sum 1
+modulo three and pairwise scalar products 1, including on the
+diagonal. Thus $r-1\le157-r$ and equality holds. In particular $D$
+is self-orthogonal, proving divisibility of the weights. Every word
+has coordinate sum zero by summing the line equations.
+
+Write $a\ge b$ for the numbers of positive and negative entries,
+changing sign if necessary. Both are multiples of three. A line
+of type $(c,d)$ contains $c$ positive and $d$ negative points, so
+$c\equiv d\pmod3$. On a line through a positive point $c+2d\ge3$.
+Summing $c+2d-3$ over its pencil gives $a+2b-27$. For a negative
+point the analogous excess is $2a+b-27$. The first inequality
+alone gives $a+b\ge18$. At equality $a=b=9$, with both excesses
+zero, allowing only $(3,0),(0,3),(1,1)$ on nonempty lines.
+
+At weight 21 we have $b\ge6$. If $b=6$, each positive point has
+zero excess. A negative point would need 15 distinct lines to the
+positive points. Thus $(a,b)=(12,9)$ and the two excesses are 3
+and 6. Each positive point is on exactly one line of type
+$(6,0),(4,1)$ or $(2,2)$, as follows by setting $c+2d=6$ with $c>0$.
+Let their counts be $x,y,z$, respectively. Then $6x+4y+2z=12$.
+If every purely negative nonempty line is a triple, the total excess
+at negative points gives $6y+6z=54$, impossible. A line of type
+$(0,6)$ would leave at each of its negative points excess 3,
+requiring a $(2,2)$ line and a $(0,3)$ line to cover the other three
+negative points. The resulting six triples would each use a pair of
+those three points, impossible. Finally a $(0,9)$ line would use all
+negative excess, so $y=z=0$ and the positive points split into two
+sets of six on two lines. A positive point of each set would have
+to lie together on a positive triple, which would repeat a pair.
+\end{proof}
+
+\section*{Three dimensions}
+Take a three-row basis matrix of a subspace, discard zero columns
+and let $N$ be the remaining length. Its columns are nonzero vectors
+of $\F^3$. Their projective directions are points of an auxiliary
+plane $\PG(2,3)$. For every auxiliary line $L$ let $w_L$ be the
+weight of the word defined by a functional with kernel $L$.
+Each column contributes to nine weights, so
+\[
+ \sum_L w_L=9N,\qquad
+ e_L=(w_L-18)/3\in\{0,2,3,4,\ldots\},\qquad
+ \sum_L e_L=3(N-26).
+\]
+We call a line exceptional if $e_L>0$. The multiplicity of a point $P$
+is
+\[
+ m_P=N-\tfrac13\sum_{L\ni P}w_L=N-24-\sum_{L\ni P}e_L ,
+\]
+since each column of another direction contributes three times to
+the displayed sum of weights. In particular $N\ge26$.
+
+For a line of $\Pi$, write $t$ for the number of retained columns on
+it. Their vector sum vanishes. For every nonexceptional $L$, at most
+three of those columns have directions outside $L$. In particular,
+if $t=4$ the directions meet every nonexceptional line.
+
+\paragraph{Length 26.}
+All thirteen weights are 18, and every direction occurs twice.
+Counting projections gives $9t\le39$. If $t=4$, four directions must
+meet every auxiliary line. They must be distinct, since three points
+cover at most twelve lines. If three are collinear and one is off the
+line their vector sum cannot vanish. If no three are collinear they
+cover only $4\cdot4-6=10$ lines. Finally four distinct collinear
+directions cannot sum to zero. In a suitable basis representatives
+are $(1,0),(0,1),(1,1),(1,-1)$ up to signs, and the sum of the last
+two signed representatives has exactly one nonzero entry.
+Thus $t\le3$. The two columns of each direction must be opposite
+and on a bisecant, because no third column can complete the sum.
+All other lines meeting the support are trisecants.
+
+For each of the 131 outside points $X$ let $b_X$ count bisecants
+through it. Since $2b_X\equiv26\pmod3$, one has $1\le b_X\le13$.
+The thirteen bisecants meet pairwise off the support. Hence
+\[
+ \sum_X(b_X-1)=13\cdot11-131=12,\qquad
+ \sum_X b_X(b_X-1)=13\cdot12.
+\]
+Equality implies $b_X\in\{1,13\}$ throughout. Adding the common
+point of the bisecants gives a 27-point maximal arc of degree 3.
+The three rows, with value zero at that point, annihilate its
+triples, contradicting (H).
+
+\paragraph{Length 27.}
+One exceptional line has $e_L=3$. The nine directions off it each
+occur three times and the other directions are absent. They form
+the affine plane of order three. Now $8t\le36$. At $t=4$ the four
+directions, with repetition, must meet every affine line. In each
+parallel class their counts would be $2,1,1$, covering just four
+pairs in total instead of at least six. Thus $t\le3$. For any
+support point the other 26 points occupy its thirteen lines, with
+at most two more on each. All these lines are trisecants. Again
+the three independent rows contradict (H).
+
+\paragraph{Lengths 28 and 29.}
+Two exceptional lines have indices summing to at most $N-24$ by
+nonnegativity of $m_P$ at their intersection. At length 28 the only
+possibility is three lines of index 2. At length 29 the only
+possibility is three of index 2 and one of index 3. Indeed the
+index sums are 6 and 9, respectively, and a single index cannot
+exceed $N-24$. In both cases no three exceptional lines concur.
+
+For $N=28$ choose a direction $P$ lying on just one exceptional line,
+of multiplicity 2. For $N=29$ choose the intersection of two lines
+of index 2, of multiplicity 1. In either case exactly seven
+nonexceptional lines avoid $P$. Take a support point of that
+direction. Some line of $\Pi$ through it has $t\ge4$, as otherwise
+$N\le27$. For $N=28$ the projection count gives
+$7+6(t-1)\le30$, hence $t=4$. For $N=29$ it gives
+$7+5(t-1)\le27$. Equality at $t=5$ would force all other directions
+on this line to avoid all exceptional lines and each of the nine
+nonexceptional projections to have weight three on the line.
+The two nonexceptional lines through $P$ would then each contain
+just one other column. Yet all four other columns must lie on
+these two lines, by joining their directions to $P$. So $t=4$ here
+as well.
+
+Four columns summing to zero and meeting every nonexceptional line
+must have four distinct directions with no three collinear.
+Indeed with at most two directions they cover at most seven lines.
+With three directions a zero sum forces collinearity, leaving
+three concurrent lines uncovered through the missing fourth point.
+Four distinct collinear directions were excluded above, and exactly
+three collinear are incompatible with a zero sum. Thus the four
+directions cover just ten lines. All three uncovered lines are
+exceptional and avoid $P$, whereas there are only two exceptional
+lines avoiding $P$ in each case. This proves $d_3\ge30$.
+
+\section*{Four dimensions}
+For four independent rows with support $N$, deletion of any one
+nonempty projective column direction leaves a three-dimensional
+subcode vanishing on that direction. Thus every direction has
+multiplicity at most $N-30$ and $N\ge31$. Put $B=\sum_P\binom{m_P}{2}$.
+For the forty projective words of weights $w$, a column is active
+27 times, and two columns of distinct directions are simultaneously
+active 18 times. Therefore
+\[
+ \sum w=27N,\qquad \sum w^2=18N^2+9N+18B.
+\]
+The lemma gives
+\[
+ 0\le \sum(w-18)(w-24)
+    =18N^2-1125N+17280+18B.
+\]
+At $N=31$ one has $B=0$ and the right side is negative. At $N=32$
+one has $B\le16$, forcing equality and the stated multiplicities.
+The two weight counts follow from their sum and first moment.
+
+\begin{thebibliography}{1}
+\bibitem{HW} M. Hall Jr. and J. Wilkinson,
+Ternary and binary codes for a plane of order 12,
+\emph{J. Combin. Theory Ser. A} \textbf{36} (1984), 183--203.
+\end{thebibliography}
+\end{document}
