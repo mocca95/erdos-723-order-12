@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_3}
+\title{How many triples of directions have full ternary rank?}
+\author{Tony Montero Canete}
+\date{23 December 2026}
+\renewcommand*{\HyperDestNameFilter}[1]{directions-#1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge6$ be divisible by three exactly once. In any affine plane
+of order $n$, at least $(n-3)/(21(n-1))$ of the triples of directions
+have maximal ternary rank. The proof combines a sign relation in two
+direction graphs with a packing of stars and a path extremal theorem.
+At order 12 a finite enumeration strengthens the lower bound to
+85 of the 286 triples. We deduce a constraint on complementary sets of directions and exhibit
+the limitation of the underlying duality argument. Existence of such a
+plane remains open in general.
+\end{abstract}
+\input{relations.tex}
+\input{density.tex}
+\input{links.tex}
+\input{complements.tex}
+\begin{thebibliography}{9}
+\bibitem{Moorhouse}
+G.~E.~Moorhouse,
+\href{https://ericmoorhouse.org/pub/loop1.pdf}{Bruck nets, codes, and characters of loops},
+\emph{Des. Codes Cryptogr.} \textbf{1} (1991), 7--29.
+\bibitem{Moorhouse2010}
+G.~E.~Moorhouse,
+\href{https://ericmoorhouse.org/pub/4nets.pdf}{Codes of nets and projective planes},
+\emph{Contemp. Math.} \textbf{523} (2010), 207--216.
+\bibitem{FaudreeSchelp}
+R.~J.~Faudree and R.~H.~Schelp,
+\href{https://doi.org/10.1016/0095-8956(75)90080-5}{Path Ramsey numbers in multicolorings},
+\emph{J. Combin. Theory Ser. B} \textbf{19} (1975), 150--160, p.~151.
+\bibitem{Howard}
+G.~E.~Moorhouse, \href{https://ericmoorhouse.org/pub/howard_myrvold.html}{Howard--Myrvold 4-net of order 10}.
+See also \href{https://ericmoorhouse.org/slides/planes_and_substructures.pdf}{Finite projective planes and their substructures}, slides 41--42.
+\end{thebibliography}
+\end{document}

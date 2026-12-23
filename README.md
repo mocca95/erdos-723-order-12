@@ -1,8 +1,15 @@
-# Four restrictions on a projective plane of order twelve
+# Erdős 723 · Ternary ranks and restrictions at order twelve
 
 **Partial results on [Erdős problem 723](https://erdosproblemaday.com/problem/723).** The prime-power conjecture and the existence of a plane of order 12 remain open. No collineations are assumed.
 
-[Read the paper, with proofs and references](output/pdf/order12.pdf) · [Research log in Spanish](RESEARCH.md)
+[Second report](output/pdf/followup.pdf) · [First report](output/pdf/order12.pdf) · [Research log in Spanish](RESEARCH.md)
+
+## Second report
+
+* **Direction triples.** For n ≥ 6 divisible by 3 exactly once, at least n(n+1)(n−3)/126 triples of directions in an affine plane have ternary rank 3n−2. [Relations](relations.tex) and [the general proof](density.tex) use no enumeration. At order 12 [a stronger count](links.tex) forces at least **85 of the 286 triples** to have rank 34. [Complementary ranks](complements.tex) give at least 255 additions of an eleventh direction with rank increment one. An abstract model shows the limits of these conditions.
+* **Support bounds.** The dual ternary incidence code at order 12 satisfies **d₄ ≥ 34 and d₅ ≥ 36**. [The proof](further.tex) uses Parts II and III of the first report, [the length-33 reduction](columns33.tex), and [Tomar, Theorem A](https://hexagonmath.org/pdf/2611.00389v1). It improves the earlier d₄ ≥ 32 and excludes a projective ternary code of length 35 and dimension five with nonzero weights in {18, 24, 27, 30, 33}.
+
+## First report
 
 | Part | Statement | Source |
 |---|---|---|
@@ -19,6 +26,12 @@ Use a 64-bit machine with GCC or Clang supporting unsigned 128-bit integers, Mak
 
 | Command | Check |
 |---|---|
+| `make followup` | Run all four checks below for the second report, including the separate exploratory sample. |
+| `make audit-followup` | Repeat the graph, parity and partition checks with [the alternative implementations](independent/README.md). |
+| `make links` | Recompute [the order-12 link profiles](links.cpp) and compare [all elimination rounds](links.txt). |
+| `make supports` | Generate the [32-point](columns32.py) and [33-point](columns33.py) designs. Test all partitions by [block](resolutions.cpp), check the [forced arcs and subplanes](supports.py) and compare [158 outcomes](supports.txt). |
+| `make odd` | Run [the odd-weight enumeration](odd.cpp) and compare with [its log](odd.txt). |
+| `make sample30` | Check a [fixed sample](sample30.dat) of ten 30-point designs against [the log](sample30.txt). This experiment is outside the proof. |
 | `make verify` | Check all 5,898,607 nodes from [the compressed certificate](pivots.txt.gz) against [the 2,624 cases](counts.txt), including ranks and pairwise distinct isomorphism invariants. |
 | `make audit-arcs` | Repeat with the separate checker in [independent/arcs.cpp](independent/arcs.cpp), which compares classes by their shared blocks. |
 | `make regenerate` | Reconstruct the 191 sign orbits and 2,625 systems. Skip the affine case, recompute all other trees and compare both outputs byte for byte after decompression. |
@@ -30,9 +43,9 @@ Use a 64-bit machine with GCC or Clang supporting unsigned 128-bit integers, Mak
 | `make moufang` | Check the nonassociative loop against [its log](latin723_moufang.txt). |
 | `make audit-latin` | Alternate enumeration for A₄, D₁₂ and blocks 7–52 of V₄ × C₃. To include blocks 1–6, run `tmp/audit-latin 2` after building it. |
 | `make check` | Run the main checks, regeneration, positive control and alternate six-subplane search. |
-| `make papers` | Compile and combine the four notes. Set `PYTHON` to the interpreter with pypdf if needed. |
+| `make papers` | Build both reports. Set `PYTHON` to the interpreter with pypdf if needed. |
 
-The file [experiment.py](experiment.py) separately explores equality in the fourth generalized weight. Run `python3 experiment.py` and compare with [experiment.txt](experiment.txt). The example passes a local test only. It is not used in the proofs.
+The file [experiment.py](experiment.py) separately explores equality in the fourth generalized weight. Run `python3 experiment.py` and compare with [experiment.txt](experiment.txt). The example passes a local test. In the second report it fails the simultaneous partition condition. The proof enumerates all cases independently of this example.
 
 ## Authorship and review
 

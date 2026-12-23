@@ -1,0 +1,104 @@
+\section{Ternary relations on three directions}\label{sec:relations}
+Let $\Pi$ be an affine plane of order $n$, with $3\mid n$ and
+$9\nmid n$. The directions form a set $\mathcal D$ of size $n+1$.
+For $A\in\mathcal D$ put $A(x)$ equal to the line of direction $A$
+through the affine point $x$. Label the $n$ lines in each direction
+independently. The rank of a triple $ABC$ means the rank over $\F$
+of the incidence matrix of the $3n$ lines on the $n^2$ points.
+It is at most $3n-2$, since the three directions have the same sum.
+Call a triple \emph{red} if its rank is strictly smaller, and
+\emph{blue} otherwise. The link $G_A$ is the graph on
+$\mathcal D\setminus\{A\}$ with edge $BC$ for every red triple $ABC$.
+Write $r_{AB}=\deg_{G_A}(B)=\deg_{G_B}(A)$.
+This terminology concerns a single choice of line at infinity in a
+projective plane. No group action is assumed.
+
+For a red triple $T$, choose once and for all a relation
+\[
+  \sum_{A\in T} f_A^T(A(x))=0\qquad\text{for all }x,
+\]
+in which the functions are not all constant. Any two coordinates
+$A(x), B(x)$ take every pair of values exactly once. Hence if one
+function were constant, all would be constant. Each function is
+balanced, meaning that each field value occurs $n/3$ times. Indeed,
+on a fixed line of direction $A$, the lists for $B$ and $C$ are
+permuted copies of their entire value lists. The multiplicity list
+for $B$ is a translate of the negated list for $C$. Two distinct
+values of $f_A^T$ give two different translations, forcing uniformity.
+This is the elementary direction of the three-net criterion of
+Moorhouse \cite{Moorhouse}.
+
+Put $\kappa=2n/3$ viewed in $\F^\times$. For each $A$ use the space
+\[
+ V_A=\mathbf 1^\perp/\langle\mathbf 1\rangle\quad
+ \text{in }\F^n,\qquad
+ \langle u,v\rangle_A=\kappa^{-1}\sum_{i=1}^{n} u_i v_i .
+\]
+This form is well defined and nondegenerate of dimension $n-2$,
+since the radical of the unscaled dot product on $\mathbf 1^\perp$
+is precisely the constants. The function $f_A^{ABC}$ has sum zero
+and represents a vector $g^A_{BC}$ of norm one in $V_A$.
+
+\begin{lemma}\label{lem:sign}
+In $G_A$, vectors of disjoint edges are orthogonal. For distinct
+neighbours $C,D$ of $B$ in $G_A$,
+\[
+ \langle g^A_{BC},g^A_{BD}\rangle_A
+   =-\langle g^B_{AC},g^B_{AD}\rangle_B\in\{1,-1\}.
+\]
+\end{lemma}
+\begin{proof}
+Lift every balanced function to the integer representatives $0,1,-1$,
+which have integer sum zero. For two relations, sum the product of their
+lifted left sides over the affine points. This is a multiple of nine.
+Terms from different directions vanish by pairwise uniformity, and the
+terms from matching directions contribute $n$ times the sum of the
+ordinary dot products on those directions. Since $3\mid n$ but
+$9\nmid n$, the sum of dot products vanishes modulo three.
+This gives orthogonality and the displayed equality.
+
+For nonvanishing we adapt the exponential-sum argument of
+Moorhouse \cite[Lemma 3.5]{Moorhouse2010} for prime-order nets. Take $ABC$ and $ABD$ and add their relations.
+The sum of their $C$ and $D$ terms is balanced on the affine points
+by pairwise uniformity. Let $\omega$ be a primitive complex cube
+root of unity. The sum of $\omega$ raised to the negative of that
+sum over all points is zero. Factoring it on directions $A,B$ gives
+\[
+ 0=\prod_{E\in\{A,B\}} \ \sum_{i=1}^n
+          \omega^{f_E^{ABC}(i)+f_E^{ABD}(i)} .
+\]
+Since $1+X+X^2$ is the minimal polynomial, one of the two summed
+functions is balanced on its $n$ inputs. Its norm is one, so $1=2+2\langle u,v\rangle$ for the two summands in this space, forcing
+a nonzero inner product between the two summands. The other inner
+product is its negative.
+\end{proof}
+
+For three distinct neighbours $C,D,E$ of $B$ in $G_A$, call the star
+with centre $B$ and these leaves \emph{positive} if the product
+of the three pairwise inner products of its vectors is $+1$.
+The star need not be induced. Changing an edge vector's sign has no effect on this product.
+By Lemma~\ref{lem:sign}, for each choice of $C,D,E$ precisely one of
+the corresponding stars at $B$ in $G_A$ and at $A$ in $G_B$ is positive.
+
+\begin{lemma}\label{lem:positive}
+Suppose $n\ge 6$ and a positive star in $G_A$ has three leaves,
+each of which has a neighbour outside its four vertices.
+Then $n\ge 7$ and the remaining graph, obtained by deleting these
+four vertices, has no path on $n-5$ vertices.
+\end{lemma}
+\begin{proof}
+The three vectors are independent. Pair a putative dependence with
+the edge joining one leaf to an outside neighbour. This kills the
+other two terms but not the coefficient at the selected leaf.
+After changing signs the Gram matrix is all ones. Thus their span
+has dimension three with radical of dimension two.
+Its orthogonal complement in $V_A$ has dimension $n-5$, with
+the same two-dimensional radical. The form there has rank $n-7$.
+All vectors on the remaining graph belong to this complement.
+
+For a path on $m$ vertices, signs can be chosen successively to make
+the Gram matrix of its $m-1$ edges tridiagonal with ones on and
+immediately beside the diagonal. Its determinant $D_{m-1}$ satisfies
+$D_0=D_1=1$ and $D_j=D_{j-1}-D_{j-2}$. Thus it vanishes precisely
+when $3\mid m$. At $m=n-5$ the rank would be $n-6$, a contradiction.
+\end{proof}

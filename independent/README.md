@@ -37,3 +37,9 @@ d=3  canonical 508928 closed 193084 fail 315844 trials 885091 nodes 5093639
 Los recuentos se refieren a los planos seleccionados en el orden fijo. Se
 han identificado las permutaciones de puntos con etiquetas iguales. Puede
 haber isomorfismos adicionales.
+
+## Second report
+
+Run `make audit-followup` at the repository root. [The alternative parity check](odd.cpp) uses reversed normalization, bitsets and an iterative choice of the remaining forms. [The second partition check](resolutions.cpp) receives the same block systems via [the exporter](export_designs.py). It branches on the last free point and uses a separate exact-cover routine. It generates subplanes by closing triples of points under joins. It is slower than the primary check. This audit independently verifies the extension test and parity enumeration. It shares the generation of the 158 input designs.
+
+The separate [graph enumeration](links.cpp) constructs the 1,044 unlabeled graphs on seven vertices and extends each by one vertex. It uses a depth-first path test, Havel–Hakimi degree checks and a separate interval computation. Its counts and minima must match [the recorded output](links.txt).

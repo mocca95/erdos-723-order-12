@@ -1,0 +1,10 @@
+0 29618 partitions, first empty block 117
+1 29652 partitions, first empty block 117
+2 29522 partitions, first empty block 117
+3 29460 partitions, first empty block 117
+4 29522 partitions, first empty block 117
+5 29382 partitions, first empty block 117
+6 29536 partitions, first empty block 124
+7 29552 partitions, first empty block 117
+8 29476 partitions, first empty block 117
+9 29443 partitions, first empty block 124

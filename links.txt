@@ -1,0 +1,6 @@
+664666 graphs, 343 degree sequences
+222070 profiles
+pass 1, survivors 179807, minimum sum 250
+pass 2, survivors 136370, minimum sum 251
+pass 3, survivors 130932, minimum sum 254
+At least 85 blue triples.

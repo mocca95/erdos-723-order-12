@@ -1,0 +1,118 @@
+\section{A bound for all orders divisible by three exactly once}
+
+\begin{theorem}\label{thm:general}
+Let $n\ge 6$ with $3\mid n$ and $9\nmid n$.
+In any affine plane of order $n$, at least
+\[
+             \frac{n(n+1)(n-3)}{126}
+\]
+of the triples of directions have ternary rank $3n-2$.
+Equivalently, the proportion of blue triples is at least
+$(n-3)/(21(n-1))$.
+\end{theorem}
+
+Write $d_A=\binom n2-e(G_A)$ for the number of blue triples
+containing $A$.
+
+\begin{lemma}\label{lem:packing}
+Suppose $G_A$ contains $s$ vertex-disjoint positive stars, each with
+three leaves, and every leaf has a neighbour outside the union of
+the $4s$ vertices. Then $n\ge 5s+2$. If $s\le n/6$, then
+\[
+                        d_A\ge s(n-5s).
+\]
+\end{lemma}
+\begin{proof}
+Assume $s>0$. As in Lemma~\ref{lem:positive}, pairing against an
+edge joining a leaf to an outside neighbour proves that the $3s$
+star vectors are independent. Distinct stars are orthogonal,
+so their span has Gram rank $s$ and radical dimension $2s$.
+Its orthogonal complement has dimension $n-2-3s$ and radical
+dimension $2s$. Thus the restricted form has rank $n-2-5s\ge 0$.
+All the edge vectors of the remaining graph lie in this complement.
+For a path on $m$ vertices, the tridiagonal matrix in the proof of
+Lemma~\ref{lem:positive} has nullity at most one, since a kernel
+vector is determined by its first entry. Its rank is at least $m-2$.
+Hence the remaining graph has no path on $n-5s+1$ vertices.
+
+We use the path extremal theorem of Faudree and Schelp
+\cite{FaudreeSchelp}. A graph on $a t +r$ vertices, where
+$0\le r<t$, with no path on $t+1$ vertices has at most
+$a\binom t2+\binom r2$ edges.
+Here $t=n-5s$, and the remaining graph has $t+s$ vertices.
+When $s\le n/6$ we have $s\le t$, so there are at most
+$\binom t2+\binom s2$ edges, including when $s=t$. The missing
+edges in this graph alone number at least $st$.
+\end{proof}
+
+\begin{lemma}\label{lem:delete}
+For each $A$ there is a set $E_A$ of $b_A$ vertices of $G_A$
+such that $G_A-E_A$ contains no positive star and
+\[
+                    b_A(2n-3-b_A)\le 20d_A.
+\]
+\end{lemma}
+\begin{proof}
+If $d_A\ge n(n-3)/20$, take all $n$ vertices. Otherwise, when
+$n=6$ we have $d_A=0$ and the complete graph contains no positive
+star by Lemma~\ref{lem:positive}, so take the empty set.
+
+For $n\ge 12$ and $d_A<n(n-3)/20$, let $q$ be the nearest integer to
+$n/10$, breaking ties downwards. Then $q\le n/8$. Indeed, this
+follows from $q\le n/10+1/2$ for $n\ge 20$, and $q=1$ for the
+remaining admissible orders $12,15$. Consider positive stars
+all of whose leaves have degree at least $4q$ in $G_A$.
+If there were $q$ vertex-disjoint such stars, each leaf would
+have a neighbour outside their $4q$ vertices. Lemma~\ref{lem:packing}
+would give
+\[
+ d_A\ge q(n-5q)
+     =n^2/20-5(q-n/10)^2
+     \ge n^2/20-5/4\ge n(n-3)/20,
+\]
+a contradiction. Choose an inclusion-maximal disjoint family of
+such stars, of size $s<q$. Take $E_A$ to be the union of their
+vertices and all vertices of degree less than $4q$.
+Maximality excludes any positive star in $G_A-E_A$.
+
+Each low-degree vertex is incident to at least $n-4q$ missing
+edges. By counting incidences with missing edges we get
+\[
+ 4s\le b_A\le 4s+\frac{2d_A}{n-4q}\le 4s+\frac{4d_A}{n}.
+\]
+Put $x=s/n$, so $0\le x\le 1/10$.
+The selected stars satisfy the hypotheses of
+Lemma~\ref{lem:packing}, so $d_A\ge sn(1-5x)$. Hence
+\[
+ b_A(2n-3-b_A)
+ \le d_A\left(\frac{4}{1-5x}+4\right)(2-4x)
+ \le \frac{96}{5}d_A.
+\]
+The factor multiplying $d_A$ is increasing on this interval, with
+derivative $24/(1-5x)^2-16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $M$ be the number of blue triples and take $E_A,b_A$ as in
+Lemma~\ref{lem:delete}. Retain a pair $AB$ if $B\notin E_A$ and
+$A\notin E_B$. At least $\binom{n+1}2-\sum_A b_A$ pairs are retained,
+and at most $n-b_A$ retained pairs contain $A$.
+For any retained pair, at most two directions $C$ outside
+$E_A\cup E_B$ can make $ABC$ red. Otherwise three of them
+would give a positive star in $G_A-E_A$ or in $G_B-E_B$ by
+Lemma~\ref{lem:sign}. Thus every retained pair satisfies
+\[
+                n-1-r_{AB}\ge n-3-b_A-b_B.
+\]
+Counting blue triples by directions and by unordered pairs gives
+\[
+\begin{aligned}
+ 3M=\sum_A d_A=\sum_{AB}(n-1-r_{AB})
+ &\ge (n-3)\left(\binom{n+1}2-\sum_A b_A\right)
+                      -\sum_A (n-b_A)b_A\\
+ &= (n-3)\binom{n+1}2-\sum_A b_A(2n-3-b_A)\\
+ &\ge (n-3)\binom{n+1}2-60M.
+\end{aligned}
+\]
+Rearrangement proves the bound.
+\end{proof}

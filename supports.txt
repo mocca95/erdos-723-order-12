@@ -1,0 +1,167 @@
+projection (0, 0, 2, 1, 0, 2, 1, 2, 3, 1, 1, 1, 1) 6
+lifts 243 3 243
+projection (1, 0, 2, 0, 0, 2, 0, 2, 2, 1, 1, 2, 2) 24
+lifts 162 1 162
+projection (1, 1, 0, 1, 0, 1, 1, 1, 3, 1, 1, 1, 3) 72
+lifts 324 3 324
+1248 admissible
+length 32 designs 10
+32 model 0 design 0 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 0 design 1 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 1 design 0 blocks 128 partitions 14170 no resolution at 70
+32 model 2 design 0 blocks 128 partitions 14092 retained 1763 subplanes 13 maximum on one line 4
+32 model 3 design 0 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 3 design 1 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 4 design 0 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 4 design 1 blocks 128 partitions 15220 retained 1763 subplanes 13 maximum on one line 4
+32 model 5 design 0 blocks 128 partitions 14092 retained 1763 subplanes 13 maximum on one line 4
+32 model 6 design 0 blocks 128 partitions 17020 retained 8432 subplanes 40 maximum on one line 4
+length 33 designs 148
+33 model 0 design 0 blocks 129 partitions 6407 no resolution at 128
+33 model 0 design 1 blocks 129 partitions 6915 no resolution at 128
+33 model 0 design 2 blocks 129 partitions 6407 no resolution at 128
+33 model 0 design 3 blocks 129 partitions 6915 no resolution at 128
+33 model 0 design 4 blocks 129 partitions 6915 no resolution at 128
+33 model 0 design 5 blocks 129 partitions 8350 retained 1762 subplanes 13 maximum on one line 4
+33 model 0 design 6 blocks 129 partitions 6278 no resolution at 128
+33 model 0 design 7 blocks 129 partitions 6407 no resolution at 128
+33 model 1 design 0 blocks 129 partitions 6756 no resolution at 127
+33 model 1 design 1 blocks 129 partitions 8388 no resolution at 62
+33 model 2 design 0 blocks 129 partitions 8056 no resolution at 128
+33 model 2 design 1 blocks 129 partitions 7210 no resolution at 128
+33 model 2 design 2 blocks 129 partitions 7210 no resolution at 128
+33 model 2 design 3 blocks 129 partitions 7210 no resolution at 128
+33 model 2 design 4 blocks 129 partitions 8959 retained 1762 subplanes 13 maximum on one line 4
+33 model 2 design 5 blocks 129 partitions 7505 no resolution at 128
+33 model 2 design 6 blocks 129 partitions 7505 no resolution at 128
+33 model 2 design 7 blocks 129 partitions 7505 no resolution at 128
+33 model 3 design 0 blocks 129 partitions 8386 retained 1762 subplanes 13 maximum on one line 4
+33 model 3 design 1 blocks 129 partitions 7549 no resolution at 128
+33 model 4 design 0 blocks 129 partitions 7140 no resolution at 127
+33 model 4 design 1 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 2 blocks 129 partitions 6829 no resolution at 127
+33 model 4 design 3 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 4 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 5 blocks 129 partitions 12163 retained 8431 subplanes 40 maximum on one line 4
+33 model 4 design 6 blocks 129 partitions 7140 no resolution at 127
+33 model 4 design 7 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 8 blocks 129 partitions 6829 no resolution at 123
+33 model 4 design 9 blocks 129 partitions 7140 no resolution at 121
+33 model 4 design 10 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 11 blocks 129 partitions 6860 no resolution at 126
+33 model 4 design 12 blocks 129 partitions 7979 no resolution at 127
+33 model 4 design 13 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 14 blocks 129 partitions 6860 no resolution at 121
+33 model 4 design 15 blocks 129 partitions 7145 no resolution at 121
+33 model 4 design 16 blocks 129 partitions 6860 no resolution at 127
+33 model 4 design 17 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 18 blocks 129 partitions 7145 no resolution at 128
+33 model 4 design 19 blocks 129 partitions 8855 no resolution at 126
+33 model 4 design 20 blocks 129 partitions 7979 no resolution at 127
+33 model 4 design 21 blocks 129 partitions 9535 no resolution at 128
+33 model 4 design 22 blocks 129 partitions 6860 no resolution at 127
+33 model 4 design 23 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 24 blocks 129 partitions 7145 no resolution at 121
+33 model 4 design 25 blocks 129 partitions 6860 no resolution at 120
+33 model 4 design 26 blocks 129 partitions 6860 no resolution at 126
+33 model 4 design 27 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 28 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 29 blocks 129 partitions 7979 no resolution at 127
+33 model 4 design 30 blocks 129 partitions 7140 no resolution at 121
+33 model 4 design 31 blocks 129 partitions 6829 no resolution at 123
+33 model 4 design 32 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 33 blocks 129 partitions 7145 no resolution at 128
+33 model 4 design 34 blocks 129 partitions 6564 no resolution at 121
+33 model 4 design 35 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 36 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 37 blocks 129 partitions 8855 no resolution at 123
+33 model 4 design 38 blocks 129 partitions 6660 no resolution at 127
+33 model 4 design 39 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 40 blocks 129 partitions 6539 no resolution at 127
+33 model 4 design 41 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 42 blocks 129 partitions 6672 no resolution at 128
+33 model 4 design 43 blocks 129 partitions 6596 no resolution at 126
+33 model 4 design 44 blocks 129 partitions 6829 no resolution at 124
+33 model 4 design 45 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 46 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 47 blocks 129 partitions 6672 no resolution at 123
+33 model 4 design 48 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 49 blocks 129 partitions 6829 no resolution at 128
+33 model 4 design 50 blocks 129 partitions 6672 no resolution at 128
+33 model 4 design 51 blocks 129 partitions 7140 no resolution at 126
+33 model 4 design 52 blocks 129 partitions 6860 no resolution at 127
+33 model 4 design 53 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 54 blocks 129 partitions 6596 no resolution at 127
+33 model 4 design 55 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 56 blocks 129 partitions 6639 no resolution at 123
+33 model 4 design 57 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 58 blocks 129 partitions 6564 no resolution at 126
+33 model 4 design 59 blocks 129 partitions 6660 no resolution at 128
+33 model 4 design 60 blocks 129 partitions 7145 no resolution at 128
+33 model 4 design 61 blocks 129 partitions 6860 no resolution at 126
+33 model 4 design 62 blocks 129 partitions 6672 no resolution at 126
+33 model 4 design 63 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 64 blocks 129 partitions 6660 no resolution at 127
+33 model 4 design 65 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 66 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 67 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 68 blocks 129 partitions 7140 no resolution at 127
+33 model 4 design 69 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 70 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 71 blocks 129 partitions 7145 no resolution at 128
+33 model 4 design 72 blocks 129 partitions 6564 no resolution at 125
+33 model 4 design 73 blocks 129 partitions 6672 no resolution at 126
+33 model 4 design 74 blocks 129 partitions 6660 no resolution at 126
+33 model 4 design 75 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 76 blocks 129 partitions 6860 no resolution at 124
+33 model 4 design 77 blocks 129 partitions 7145 no resolution at 126
+33 model 4 design 78 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 79 blocks 129 partitions 6639 no resolution at 128
+33 model 4 design 80 blocks 129 partitions 6596 no resolution at 126
+33 model 4 design 81 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 82 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 83 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 84 blocks 129 partitions 6860 no resolution at 127
+33 model 4 design 85 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 86 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 87 blocks 129 partitions 6829 no resolution at 128
+33 model 4 design 88 blocks 129 partitions 6672 no resolution at 123
+33 model 4 design 89 blocks 129 partitions 6564 no resolution at 128
+33 model 4 design 90 blocks 129 partitions 6596 no resolution at 127
+33 model 4 design 91 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 92 blocks 129 partitions 7140 no resolution at 124
+33 model 4 design 93 blocks 129 partitions 6829 no resolution at 124
+33 model 4 design 94 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 95 blocks 129 partitions 6539 no resolution at 127
+33 model 4 design 96 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 97 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 98 blocks 129 partitions 6639 no resolution at 127
+33 model 4 design 99 blocks 129 partitions 7145 no resolution at 128
+33 model 4 design 100 blocks 129 partitions 6829 no resolution at 127
+33 model 4 design 101 blocks 129 partitions 7979 no resolution at 128
+33 model 4 design 102 blocks 129 partitions 6564 no resolution at 126
+33 model 4 design 103 blocks 129 partitions 6860 no resolution at 128
+33 model 4 design 104 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 105 blocks 129 partitions 6596 no resolution at 127
+33 model 4 design 106 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 107 blocks 129 partitions 6672 no resolution at 126
+33 model 4 design 108 blocks 129 partitions 7140 no resolution at 124
+33 model 4 design 109 blocks 129 partitions 6860 no resolution at 124
+33 model 4 design 110 blocks 129 partitions 6660 no resolution at 127
+33 model 4 design 111 blocks 129 partitions 6564 no resolution at 128
+33 model 4 design 112 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 113 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 114 blocks 129 partitions 6539 no resolution at 127
+33 model 4 design 115 blocks 129 partitions 6829 no resolution at 128
+33 model 4 design 116 blocks 129 partitions 7145 no resolution at 127
+33 model 4 design 117 blocks 129 partitions 8855 no resolution at 128
+33 model 4 design 118 blocks 129 partitions 6672 no resolution at 127
+33 model 4 design 119 blocks 129 partitions 7140 no resolution at 128
+33 model 4 design 120 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 121 blocks 129 partitions 6660 no resolution at 128
+33 model 4 design 122 blocks 129 partitions 6672 no resolution at 126
+33 model 4 design 123 blocks 129 partitions 6564 no resolution at 127
+33 model 4 design 124 blocks 129 partitions 6860 no resolution at 124
+33 model 4 design 125 blocks 129 partitions 7140 no resolution at 124
+33 model 4 design 126 blocks 129 partitions 6596 no resolution at 126
+33 model 4 design 127 blocks 129 partitions 6672 no resolution at 125

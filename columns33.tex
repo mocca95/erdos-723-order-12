@@ -1,0 +1,80 @@
+\section{Four rows and 33 points}
+In this case $m_P\le3$. We first show that a triple direction is
+necessary. If every $m_P\le2$, then $B\le16$. For the forty planes
+of $\PG(3,3)$ put $e=(w-18)/3$. The moment identity gives
+\[
+ 0\le \sum e(e-2)=2B-27\le5.
+\]
+The sum is odd and the only possible positive summand at most five
+is three. Hence $B=15$ and precisely one plane has odd $e$, namely
+$e=3$. The parity rule
+\eqref{parity} would force exactly 27 directions of odd multiplicity,
+whereas $N-2B=3$.
+
+Choose a triple direction and write it as $(0,0,0,1)$.
+Projecting away the last coordinate leaves a three-row matrix on
+30 columns after the three zeros are discarded. The following finite
+enumeration is implemented in \texttt{columns33.py}. In each projective
+space use representatives with first nonzero coordinate one.
+
+\begin{enumerate}
+\item Enumerate the thirteen indices $e_L$ with total 12, each zero
+or at least two, subject to $m'_P=6-\sum_{L\ni P}e_L\ge0$.
+Indeed each column is active for nine of the thirteen forms, so
+$\sum e_L=(9\cdot30-13\cdot18)/3=12$. The four lines on $P$ have
+total section size $30+3m'_P$, also equal to
+$48-3\sum_{L\ni P}e_L$.
+Group the resulting multiplicity lists under the coordinate additions
+$x_i\gets x_i+x_j$ for $i\ne j$. The six classes in enumeration order
+have sizes $936,234,78,936,468,234$.
+\item Split each $m'_P$ among the three lifts $(P,t)$,
+$t\in\mathbb F_3$, with each multiplicity at most three. On a basis
+of three occupied directions require the triples of multiplicities
+to be lexicographically least under cyclic shifts. These shifts are
+independently available by adding a linear form in the first three
+coordinates to the last coordinate. For every linear form $f$ in
+those coordinates the plane $t=f(P)$ must contain $0,3,6,9$ or $15$
+columns. During enumeration an interval of possible totals is obtained
+by adding the minimum and maximum contribution of each unassigned
+direction. Discard a branch if such an interval misses all five sizes.
+This yields $31,36,36,0,4,0$ lists in the six classes.
+\item Identify lists related by an invertible linear change of
+coordinates. For this test color each direction by its multiplicity
+and the multiset of section sizes of the planes through it. Try all
+images of a basis, fixing the sign of the first image by overall
+negation. Check each newly spanned direction for a nonzero image of
+the same color. Eight lists remain.
+\item For each direction $P$ let $s_P$ be the difference of the
+multiplicities of the two signs. Try $s_P=-m_P,-m_P+2,\ldots,m_P$,
+up to overall negation. For each functional $f$ of weight 18 impose
+\[
+ \sum_P s_P [f(P)]=0,
+\]
+where brackets take values in $\{0,1,-1\}$. This expresses the
+nine positive and nine negative entries. Row reduction modulo 101
+followed by enumeration of the free variables suffices since each
+left side has absolute value at most 18. The eight lists give
+$63,39,98,850,850,731,28,172$ sign choices.
+\item Form all multisets of at least two signed columns within the
+available multiplicities, with vector sum zero and at most three
+entries active for each functional of weight 18. Every nonempty
+intersection with a line is of this form. Reject a list if some
+pair of column occurrences is uncovered. At each signed column
+type $v$, remove one occurrence and partition the rest into thirteen
+multisets, each of which becomes an allowed block on adjoining $v$.
+A block type may repeat. If there is no partition, reject the list.
+Otherwise delete every block type containing $v$ which occurs in
+none of these pencils. Repeat to stability. This preserves every
+realizable block since the actual pencil at a point of type $v$
+partitions all other points.
+\item The first, second, third, seventh and eighth lists retain one
+sign choice each. The other lists retain none. Each signed type now
+occurs at most twice. Distinguish the copies and enumerate exact
+covers of all pairs of the 33 positions by allowed blocks, requiring
+degree thirteen at every position. For each doubled type the program
+checks that some pair of singleton types forces one block type
+containing exactly one copy. Call that copy the first. This fixes
+the independent swaps without losing any design up to relabeling.
+\end{enumerate}
+The five cases yield $8,2,8,2,128$ designs, respectively. All have
+15 blocks of size two, 57 of size three and 57 of size four.

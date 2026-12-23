@@ -1,0 +1,121 @@
+\section{Complementary directions and the obstruction at order 12}
+For $U\subseteq\mathcal D$ let $\rho(U)$ denote the ternary rank of
+the incidence matrix of the lines in $U$. Write $U^c=\mathcal D\setminus U$.
+
+\begin{lemma}\label{lem:dual}
+For every nonempty proper $U$,
+\[
+ \rho(U)-\rho(U^c)=n\bigl(|U|-(n+1)/2\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $L$ be the full affine incidence matrix, with lines as rows. Then
+$LL^t=(J_{n+1}-I_{n+1})\otimes J_n$ has rank $n$ over $\F$.
+The rank inequality for a product gives $2\rho(\mathcal D)\le n^2+n$.
+A relation among rows has the same sum of coefficients in each
+direction, by summing the relation on the points of any line.
+Impose that the common sum be zero, at a cost of at most one dimension.
+Quotient by relations constant on each direction, a space of dimension
+$n$ since the constants sum to zero. The result embeds as a space $H$
+in $V=\bigoplus_A V_A$, with
+\[
+ \dim H\ge n(n+1)/2-1-n=(n+1)(n-2)/2.
+\]
+It is totally isotropic. Indeed the lift argument of
+Lemma~\ref{lem:sign} applies since every cross term is a product of
+two integer sums divisible by three, hence zero modulo nine.
+Nondegeneracy gives $H=H^\perp$.
+
+Write $H_U=H\cap\bigoplus_{A\in U}V_A$. Every relation supported in
+$U$ automatically has common sum zero, and every element of $H_U$ has
+a representative supported there. Subtract the constants outside $U$
+and compensate in one direction in $U$. Thus
+\[
+ \dim H_U=n|U|-\rho(U)-(|U|-1).
+\]
+The projection of $H$ to the summands in $U$ has dimension
+$\dim H-\dim H_{U^c}$ and orthogonal complement $H_U$ in those
+summands. Substituting gives the claim.
+\end{proof}
+
+For a blue triple $ABC$ take $S=\mathcal D\setminus\{A,B,C\}$.
+Two directions have rank $2n-1$ since every pair of lines from
+different directions meets. Lemma~\ref{lem:dual} gives
+\[
+ \rho(S\cup\{C\})-\rho(S)=n-(\rho(ABC)-\rho(AB))=1.
+\]
+Here and below $\rho(ABC)$ denotes the rank on the indicated set.
+Consequently at least $n(n+1)(n-3)/42$ distinct additions of a
+direction to $n-2$ directions have increment one, by
+Theorem~\ref{thm:general}. At order 12, Theorem~\ref{thm:twelve}
+gives at least $255$ such additions. The proposed rank-increment inequality of
+Moorhouse \cite[Conjecture 1.1]{Moorhouse} would give at least two at this step. It fails for general
+nets \cite{Howard}. The application here is conditional on existence
+of an affine plane of the indicated order.
+
+\paragraph{Why duality alone leaves a gap.}
+At order 12 an abstract space $H=H^\perp$ of the above type can
+have $H_U=0$ for \emph{every} triple. To see this, each $V_A$ is
+a split ten-dimensional symmetric space over $\F$. Indeed in $\F^{12}$
+take three orthogonal copies of the totally isotropic space spanned
+in four coordinates by $(1,1,1,0)$ and $(1,-1,0,1)$. Their direct
+sum intersects $\mathbf1^\perp$ in dimension at least five and
+does not contain $\mathbf1$, since each nonzero vector in a copy
+has weight three. Its image in $V_A$ is maximal totally isotropic
+of dimension five. Choose dual partners to a basis of this image
+and subtract from them half of their Gram matrix times the original
+basis, obtaining hyperbolic coordinates.
+
+Thus $V$ can be written as $X\oplus X^*$ with the symmetric
+evaluation pairing and $X=\bigoplus_{A}\F^5$. Choose a uniformly
+random alternating form $B$ on $X$. The graph
+\[
+ H=\{(x,B(x,\cdot)):x\in X\}
+\]
+is totally isotropic of dimension 65. For any fixed nonzero $x$,
+the functional $B(x,\cdot)$ is uniform among the $3^{64}$ functionals
+vanishing on $x$, as is seen in a basis starting with $x$.
+There are at most $\binom{13}3\,3^{30}$ pairs supported in at most
+three directions, counting with repetitions. The probability of
+any nonzero such pair in $H$ is at most
+$\binom{13}3\,3^{30-64}<1$. This proves the assertion. The model
+satisfies duality and has no red triple to which the local Gram
+constraints could apply. Realizing $H$ by the actual partitions of
+144 points is an additional condition. The model supplies no plane.
+
+\paragraph{Recovering the tuples in a plane.}
+More explicitly, fix the tuple $o$ of line labels of an affine point.
+For any tuple $u$ of line labels write
+\[
+  \Delta(u,o)=\bigl([e_{u_A}-e_{o_A}]\bigr)_{A\in\mathcal D},
+  \qquad
+  \Omega=\{u:\Delta(u,o)\in H\},
+\]
+where $e_i$ denotes a unit vector and brackets denote the class in
+$V_A$. Every point tuple belongs to $\Omega$, by subtracting the
+relations at the point and the origin and using $H^\perp=H$.
+Any two members of $\Omega$ agree in $1\bmod 3$ coordinates.
+Indeed, their difference has norm zero and each differing coordinate
+contributes $2/\kappa$ to that norm.
+
+In a plane $\Omega$ consists of exactly the $n^2$ point tuples.
+For $u\in\Omega$ write $a_x$ for the number of its agreements with
+the tuple of point $x$. We have $a_x\ge1$ and
+\[
+ \sum_x a_x=n(n+1),\qquad \sum_x a_x(a_x-1)=n(n+1)
+\]
+by counting the points of each chosen line and the intersections
+of ordered pairs of chosen lines. Thus $\sum_x(a_x-1)=n$ and
+$\sum_x(a_x-1)^2=n^2$. All the excess lies at one point, as required.
+
+In contrast, at order 12 the random example above may simultaneously
+be chosen to avoid every vector having one zero component and twelve
+components of the form $[e_i-e_j]$ for $i\ne j$. Each such vector is
+nonzero. Those with first projection $x=0$ cannot be in the graph,
+and for the others the same probability bound applies. Indeed
+\[
+  \binom{13}3\,3^{-34}+13\cdot132^{12}\,3^{-64}<1.
+\]
+Then $\Omega$ cannot contain even two tuples agreeing in exactly
+one coordinate. This separates the abstract rank constraints from
+the point configurations required by incidence.

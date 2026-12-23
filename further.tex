@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Extending small ternary supports to maximal arcs\\in a plane of order twelve}
+\author{Tony Montero Canete}
+\date{23 December 2026}
+\renewcommand*{\HyperDestNameFilter}[1]{further-#1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Local restrictions on the fourth generalized weight of the dual incidence
+code yield small pairwise balanced designs. We use simultaneous partitions
+of their blocks to force subplanes in a maximal arc. A separate parity
+argument then bounds the fifth generalized weight. These computer-assisted
+results give necessary conditions for order twelve in Erd\H os problem 723.
+\end{abstract}
+
+\section{Statement and inputs}
+Let $D$ be the space of functions from the points of a projective plane
+$\Pi$ of order 12 to $\F$, with sum zero on every line.
+Let $d_k$ be the minimum size of the support of a $k$-dimensional
+subspace of $D$.
+\begin{theorem}\label{main}
+One has $d_4\ge34$ and $d_5\ge36$.
+\end{theorem}
+We use two computational inputs.
+The first note on weights in \cite{first}, Part III, proves $d_3\ge30$
+and $d_4\ge32$, using Part II and Tomar's Theorem 5.3 \cite{Tomar}.
+It also gives the elementary facts that all nonzero weights are
+multiples of three at least 18, excluding 21, and that every weight-18
+word has nine entries of each sign and at most three nonzeros on each line.
+Our second input is Tomar's Theorem A \cite{Tomar}. In a maximal arc of
+degree four, three distinct subplanes of order three cannot share a line.
+We use this directly, without the numerical bound of Part IV.
+
+For a generator matrix with $k$ rows, discard the zero columns, leaving
+$N$ columns. Regard their directions as a multiset in $\PG(k-1,3)$
+with multiplicities $m_P$. Its projective words correspond to nonzero
+linear forms up to sign. A word's weight is $N$ minus the size of the
+section by its kernel. The $k-1$ dimensional subspace vanishing on $P$
+has support $N-m_P$. For $B=\sum_P\binom{m_P}{2}$,
+\[
+ \sum w=3^{k-1}N,\qquad
+ \sum w^2=3^{k-2}(2N^2+N+2B).
+\]
+Indeed two distinct directions are simultaneously active on
+$2\cdot3^{k-2}$ forms. We shall also use a parity observation.
+If $T$ consists of the forms with odd weight, then
+\begin{equation}\label{parity}
+ m_P\equiv\sum_{f\in T}[f(P)\ne0]\pmod 2 .
+\end{equation}
+This follows by summing weights over all forms active on $P$. The
+diagonal count is odd and all other counts are even.
+
+\section{Four rows and 32 points}
+At length 32 the first note gives sixteen directions, each twice,
+and sixteen projective words of weight 18, the others of weight 24.
+Thus the set $S$ of sixteen directions meets every plane in seven
+or four points. Call the former planes heavy. For a point $P$, summing
+section sizes over the thirteen planes through $P$ gives $64+9[P\in S]$.
+Thus $P$ lies on seven heavy planes if in $S$, four otherwise. The
+four planes on a line containing $u$ points of $S$ have total
+section size $16+3u$. Exactly $u$ of them are heavy.
+
+A secant of the support gives a block of $t$ columns of vector sum zero.
+No line has just one column. Each column is active for nine heavy
+planes, with at most three active columns per heavy plane on this
+line, so $9t\le48$. Suppose a direction $P$ repeats. If $t=5$,
+the nine heavy planes avoiding $P$ must each contain at least two
+remaining columns. Each remaining direction $Q$ occurs on at most
+$7-2=5$ of those planes by considering $PQ$, giving only 15 incidences.
+If $t=4$ and there are at most two directions, they miss a heavy plane.
+With three directions, vector sum zero forces collinearity. Each of the
+other two then lies on at most $7-3=4$ heavy planes avoiding $P$,
+again insufficient.
+
+For $t=5$ distinct directions, take any two columns $x,y$. There is
+a heavy plane on $[x+y]$ missing both directions. Indeed the number
+of heavy planes on their join is $u\le4$, and when $u=4$ the point
+$[x+y]$ has seven heavy planes through it. The associated projection
+has two opposite entries and cannot have a third nonzero by the zero
+sum. Distinct pairs therefore account for at least ten units of
+deficit from $16\cdot3$ active entries, whereas the deficit is only
+$48-45=3$. This excludes $t=5$. The two columns of the same direction
+cannot be in a triple either, since its third column would have to be
+in that direction. They form a block of size two and have opposite signs.
+
+\paragraph{Projection and lifts.}
+The program \texttt{columns32.py} marks one point of $S$ and takes
+it to $(0,0,0,1)$. Write the other points as $(p,z)$ where $p$ is
+normalized in $\PG(2,3)$. Let $m_p$ count the selected heights.
+Six lines in the quotient correspond to light planes through the
+marked point. If $a_p$ of these lines contain $p$, summing the
+four line totals through $p$ gives $15+3m_p=24-3a_p$.
+We loop over all $\binom{13}6$ choices, retaining the 1248 with
+$m_p=3-a_p\ge0$. Invertible matrices up to scalar give 5616
+permutations of the quotient. Orbit deletion leaves three profiles,
+with stabilizers of sizes $6,24,72$.
+
+For each profile choose $m_p$ of the three heights at every $p$.
+Check all 27 planes $z=f(p)$ for linear $f$. There are respectively
+$243,162,324$ lifts. We identify lifts under the stabilizer acting
+on the first three coordinates together with $z\mapsto\pm z+f(p)$,
+renormalizing the entire vector. This leaves $3,1,3$ representatives.
+For each we take both signs, list zero-sum blocks of sizes 2 through 4
+having at most three active columns for every heavy plane, and cover
+all pairs exactly once. At each step select an uncovered pair with
+fewest remaining choices and branch on every choice, removing all
+blocks sharing a pair. This gives ten designs, allowing repetitions,
+each with $16,64,48$ blocks of sizes $2,3,4$.
+
+\input{columns33.tex}
+
+\section{Completing the support}\label{sec:completion}
+We now use the same test for both lengths. In an extension every point
+outside the support gives a partition of the support by at most
+thirteen blocks. Two disjoint blocks occur together in exactly one
+of the selected partitions, since their lines meet outside the
+support. A partition cannot occur twice, since it contains at least
+two blocks. For each block $b$ there must be exactly $13-|b|$
+selected partitions through it. After deletion of $b$, these must
+cover the set of blocks disjoint from $b$ exactly once.
+
+The program \texttt{supports.py} constructs all partitions by branching
+on the block covering the first uncovered point. The pruning routine
+\texttt{resolutions.cpp} visits the blocks in reverse order of
+(size, binary mask). For fixed $b$, take the current partitions
+containing it, removing $b$ from each temporarily. Search all exact
+covers of the disjoint blocks with the specified number of parts.
+Branch on one uncovered block, considering every compatible row
+through it. A branch dies if a block cannot be covered or the depth
+limit is reached with uncovered blocks. The search may stop once
+every row has been witnessed. Discard precisely the partitions
+through $b$ for which no witness was found. Iterate to stability or
+until some block has no cover. By induction no partition from an
+extension can be deleted.
+
+For each pair of disjoint blocks occurring together in just one
+remaining partition, that partition represents a forced new point.
+In every stable case these points bring the total to 40. Adjoin
+each such point to the blocks of its partition. At a new point with
+twelve blocks, the one remaining line must contain every other
+new point with which it shares no block. Include the resulting
+sets, removing duplicates. The program checks that the 130 sets
+have size four and cover all pairs exactly once. These sets lie on
+distinct ambient lines. Indeed the original secants are distinct,
+and each extra set lists \emph{all} new points on a line disjoint
+from the original support, by its construction at a point with
+twelve secants. Every point now has thirteen of these lines through
+it, so no additional line meets the 40 points. We have a maximal
+arc of degree four.
+
+Starting from two intersecting blocks, repeatedly adjoin any block
+meeting the current set in at least two points. Keep distinct
+13-sets meeting every block in one or four points. Each gives a
+subplane of order three, since each pair is covered and the resulting
+$2$-$(13,4,1)$ design is a projective plane. We check that some
+block belongs to at least three of these subplanes, contradicting
+Tomar's Theorem A. To see the precise hypothesis, fix one such
+subplane. Each of its thirteen lines already has four points of
+the arc. Thus the remaining 27 points of the arc are off all these
+lines and exhaust the $157-13-13(13-4)=27$ free points in
+Tomar's description. Completeness of this last search is unnecessary.
+\input{supportcounts.tex}
+
+\section{The fifth weight}
+Suppose five rows have support of size at most 35. By the fourth
+weight bound proved above, the length must be 35 and the directions
+all distinct. The two moment identities, with $B=0$, give
+\[
+ 27a_{27}+72a_{30}+135a_{33}=\sum(w-18)(w-24)=297
+\]
+where $a_j$ counts projective words of weight $j$.
+Solving this nonnegative integer equation and using $\sum a_j=121$
+and $\sum j a_j=2835$ leaves the following rows.
+\[
+\begin{array}{rrrrr|r}
+a_{18}&a_{24}&a_{27}&a_{30}&a_{33}&|T|\\ \hline
+15&103&1&0&2&3\\
+16&99&3&3&0&3\\
+16&98&6&0&1&7\\
+17&93&11&0&0&11
+\end{array}
+\]
+The odd forms span the full dual. Otherwise membership in the support,
+by \eqref{parity}, depends only on the image modulo a nonzero common
+kernel and excludes the kernel itself. Each projective point of the
+quotient has a multiple of three preimages, contrary to $3\nmid35$.
+
+Choose five independent odd forms as axes. Among the remaining forms
+mark one of least coordinate support $h$. Permuting and rescaling axes
+takes it to the lexicographically first normalized form of weight $h$.
+These operations preserve the set of axes and all coordinate support
+sizes. Thus in order by weight and then lexicographically, the other
+$|T|-6$ forms come later. For $h=2,3,4,5$ enumerate all such subsets.
+Compute the candidate set of directions by taking the symmetric
+difference of the complements of the kernels in $T$, as required by
+\eqref{parity}. Test its size, the weights on the axes ($27$ for
+$|T|=11$, either $27$ or $33$ for $|T|=7$), then all weights.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$|T|$ & Enumerated & Size 35 & Axes pass & All pass\\\midrule
+7 & 280 & 0 & 0 & 0\\
+11 & 214898431 & 1877 & 6 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{odd.cpp} implements this enumeration using masks
+on 121 points. Thus there is no such projective code, proving
+Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{make supports odd} in the repository. The logs give
+the outcome for each design and all parity counts. This argument
+does not require that a plane of order 12 possess any particular
+small subspace. In particular these lower bounds do not rule out
+the plane.
+
+\begin{thebibliography}{9}
+\bibitem{first} T. Montero Canete, \emph{Four restrictions on a
+projective plane of order twelve}, Parts II and III (2026).
+\href{https://github.com/mocca95/erdos-723-order-12/tree/fc3347885c73fd92aedbcd22ea629a46d142cf61}{First version and verification code}.
+\bibitem{Tomar} T.~S.~Tomar, \emph{Subplanes of order 3 and maximal
+arcs in projective planes of order 12}, Theorems A and 5.3,
+\href{https://hexagonmath.org/pdf/2611.00389v1}{Hexagon 2611.00389v1} (2026).
+\end{thebibliography}
+\end{document}

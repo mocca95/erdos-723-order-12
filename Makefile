@@ -7,7 +7,7 @@ PYTHON ?= python3
 PAPERS = overview arcs planes723 weights723 latin723
 .PHONY: all papers verify regenerate planes alternate weights latin positive quick check
 all: papers
-papers: output/pdf/order12.pdf
+papers: output/pdf/order12.pdf output/pdf/followup.pdf
 output/pdf/order12.pdf: $(PAPERS:%=tmp/pdfs/%.pdf) bundle.py
 	$(PYTHON) bundle.py
 tmp/pdfs/%.pdf: %.tex
@@ -64,3 +64,35 @@ latin723_moufang: latin723_moufang.c
 moufang: latin723_moufang | tmp
 	python3 latin723_moufang.py > tmp/moufang.txt
 	diff latin723_moufang.txt tmp/moufang.txt
+
+.PHONY: supports odd
+supports: tmp/resolutions
+	python3 supports.py > tmp/supports.txt
+	diff supports.txt tmp/supports.txt
+odd: tmp/odd
+	tmp/odd > tmp/odd.txt
+	diff odd.txt tmp/odd.txt
+tmp/pdfs/further.pdf: columns33.tex supportcounts.tex
+tmp/pdfs/directions.pdf: relations.tex density.tex links.tex complements.tex
+.PHONY: links sample30 followup
+links: tmp/links
+	tmp/links > tmp/links.txt 2>&1
+	diff links.txt tmp/links.txt
+sample30: tmp/resolutions
+	python3 sample30.py > tmp/sample30.txt
+	diff sample30.txt tmp/sample30.txt
+followup: links odd supports sample30
+
+output/pdf/followup.pdf: tmp/pdfs/followup.pdf tmp/pdfs/directions.pdf tmp/pdfs/further.pdf bundle.py
+	$(PYTHON) bundle.py followup
+
+.PHONY: audit-followup
+audit-followup: tmp/audit-odd tmp/audit-resolutions tmp/audit-links
+	tmp/audit-links > tmp/audit-links.txt
+	diff independent/links.txt tmp/audit-links.txt
+	tmp/audit-odd > tmp/audit-odd.txt
+	diff odd.txt tmp/audit-odd.txt
+	python3 independent/export_designs.py > tmp/audit-designs.in
+	tmp/audit-resolutions < tmp/audit-designs.in > tmp/audit-resolutions.txt
+	grep ' model ' supports.txt > tmp/audit-expected.txt
+	diff tmp/audit-expected.txt tmp/audit-resolutions.txt

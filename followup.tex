@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{RGB}{23,58,87}
+\definecolor{teal}{RGB}{0,101,96}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\newcommand{\entry}[2]{\par\medskip{\large\sffamily\bfseries\color{navy}#1}\par\nobreak #2\par}
+\renewcommand*{\HyperDestNameFilter}[1]{continue-#1}
+\begin{document}
+{\small\color{teal}\sffamily\bfseries ERD\H OS PROBLEM 723 \hfill SECOND REPORT \quad / \quad 23 DECEMBER 2026}
+\par{\color{teal}\rule{\textwidth}{1.2pt}}
+\bigskip
+
+{\huge\color{navy}\bfseries Ternary ranks of direction triples\\[4pt]and small supports at order twelve\par}
+\medskip
+{\large Tony Montero Canete}
+
+\bigskip
+\textbf{Partial results.} Must every finite projective plane have prime-power order?
+The two notes below restrict possible planes without imposing a group action.
+Neither the general conjecture nor the existence of a plane of order 12 is decided.
+
+\entry{I \quad Ranks of triples in an affine plane}{
+Suppose $n\ge6$, $3\mid n$ and $9\nmid n$. At least
+\[
+  \frac{n(n+1)(n-3)}{126}
+\]
+triples of directions have the largest possible ternary incidence rank, $3n-2$.
+The proof of this bound is independent of computation. For $n=12$ an
+enumeration strengthens the conclusion to at least 85 of the 286 triples.
+Duality then forces at least 255 additions of a direction to ten directions
+that increase rank by just one. We give an abstract model explaining why
+the rank constraints alone do not suffice.}
+
+\entry{II \quad The fourth and fifth generalized weights}{
+In a plane of order 12, four independent ternary functions summing to zero
+on every line must together be nonzero on at least 34 points. Five require
+at least 36 points. The proof reduces the two critical lengths for four
+functions to 158 designs. The designs passing a partition test force
+forbidden subplanes in a maximal arc. A separate calculation recovers
+the possible columns for five functions from words of odd weight.}
+
+\entry{Verification and dependencies}{
+Run \texttt{make followup} to reproduce the new computations. Part II
+uses the earlier support bounds and Tomar's exclusion of three subplanes
+sharing a line. The first report and its certificates remain available
+in the same repository.}
+
+\vfill
+{\color{teal}\rule{\textwidth}{0.7pt}}
+{\small
+The notes are numbered independently. Sources, data and review notes are available at
+\url{https://github.com/mocca95/erdos-723-order-12}.\par
+OpenAI Codex (GPT-6) developed and wrote the arguments and programs at the named
+submitter's request. Separate Codex agents performed adversarial checks.
+No external referee decision or personal verification by the submitter is claimed.\par}
+\end{document}

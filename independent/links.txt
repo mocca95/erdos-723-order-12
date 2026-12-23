@@ -1,0 +1,12 @@
+Unlabeled graphs n=1 count=1
+Unlabeled graphs n=2 count=2
+Unlabeled graphs n=3 count=4
+Unlabeled graphs n=4 count=11
+Unlabeled graphs n=5 count=34
+Unlabeled graphs n=6 count=156
+Unlabeled graphs n=7 count=1044
+Degree sequences of allowed graphs n=8: 343
+222070 profiles
+left 179807, min 250
+left 136370, min 251
+left 130932, min 254

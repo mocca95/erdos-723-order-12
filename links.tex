@@ -1,0 +1,132 @@
+\section{The count in order twelve}
+\begin{theorem}\label{thm:twelve}
+In an affine plane of order $12$ at least $85$ of the $286$
+triples of directions have ternary rank $34$.
+\end{theorem}
+\begin{proof}
+Write $d_A=66-e(G_A)$ and suppose that $\sum_A d_A\le252$.
+We give the finite enumeration in detail. It uses only integer
+arithmetic and the link conditions, with no classification of planes.
+
+\paragraph{Restrictions on the two links.}
+Fix $A,B$, put $H=G_A-B$, and let $N$ be the set of $r=r_{AB}$
+neighbours of $B$ in $G_A$. A relation among the vectors at this
+centre has support a union of connected components of $H$.
+Indeed, pairing with an edge crossing the support gives exactly one
+nonzero term by Lemma~\ref{lem:sign}. Moreover a relation on a
+given set of leaves is determined by one coefficient from each
+component contained in that set, since a difference vanishing at these
+representatives must vanish everywhere.
+
+Suppose $\ell$ neighbours contain no positive triple of leaves.
+In $G_B$ every triple on these neighbours is positive.
+For $\ell\ge6$, reversing signs to make all inner products with the
+first vector positive yields the all-ones Gram matrix.
+If these $\ell$ vectors span a space of dimension $t$, its radical
+of dimension $t-1$ lies in its orthogonal complement of dimension
+$10-t$. Thus $t\le5$. At least $\ell-5$ components of $G_B-A$
+are contained in the $\ell$ neighbours. If $\ell<11$, there is
+also a component meeting their complement. With
+$c=\max(0,\ell-5-\mathbf1_{\ell=11})$ this gives
+\[
+ d_B\ \ge\ L(r,\ell):=11-r+55-\binom{11-c}{2},
+\]
+since a graph on eleven vertices with at least $c+1$ components
+has at most $\binom{11-c}{2}$ edges. For $\ell\le5$ the bound
+counts just the missing edges at the centre.
+
+\paragraph{A test for a positive triple.}
+For a positive triple of leaves $T$ whose vectors are independent,
+the complement of their span has form of rank five as in
+Lemma~\ref{lem:positive}. Consequently $H-T$ has neither a path
+on seven vertices nor two disjoint paths on four vertices.
+The latter would give orthogonal blocks of rank three each by the
+same determinant recurrence. We tabulate the decreasing degree
+lists of all eight-vertex graphs satisfying these two exclusions.
+The program chooses successive adjacency rows above the diagonal.
+Among the remaining vertices with identical adjacencies to earlier
+rows it puts neighbours first, which is allowed by permuting each
+such block. This retains a labelling of every graph.
+For each subset it computes the possible endpoints of spanning paths
+by extending one vertex at a time from singleton sets.
+There are $664666$ labelled representatives tested, allowing
+duplicates up to isomorphism, and $343$ distinct accepted degree
+lists, all with at most sixteen edges.
+
+Let $h_i$ be the degrees in $H$. For each $T\subset N$ of size
+three consider the eight possibilities for the internal edges of $T$.
+Discard impossible outside degrees $h_i-\deg_T(i)\notin[0,8]$.
+If some union of components of $H$ of size at least two is contained
+in $T$, allow the possibility without further tests.
+This condition is visible from the chosen edges and outside degrees.
+Otherwise the three vectors are independent by the support condition
+and their nonzero norms. Require a tabulated list $y$ with edge count
+\[
+ e(H)-\sum_{i\in T}h_i+e(T)
+\]
+and with $0\le h'_j-y_j\le3$ for all $j$, where $h'$ lists the
+degrees in $H$ of the remaining vertices in decreasing order.
+This is necessary because removal of three vertices decreases each
+degree by at most three, a bound preserved by sorting.
+Let $p(T)$ be the minimum number of missing edges inside $T$ among
+the allowed choices, or four if none survive.
+
+\paragraph{Counting positive triples.}
+Write $F=55-e(H)$, $D=\sum_{i\notin N}(10-h_i)$ and
+\[
+ J=F-\max\left(\lceil D/2\rceil,D-\binom{11-r}{2}\right).
+\]
+At most $J$ missing edges lie inside $N$, by counting missing
+incidences outside $N$. The positive triples have total cost $p$
+at most $(r-2)J$, since each missing pair occurs in $r-2$ triples.
+An upper bound $P$ on their number is obtained by taking the costs
+zero through three in increasing order while this budget lasts.
+If $P<r-2$ set $P=0$. Indeed on any four leaves the number of
+positive triples is even by multiplying the four signs. A single
+positive triple therefore forces a further one for each other leaf.
+For a lower bound $\ell$ on the size of a set without positive triples
+take the longest consecutive interval of at least six neighbours
+in decreasing $h_i$ order for which every triple has
+$p(T)>\min(3,J)$, or take zero if none exists. When $P=0$ take
+$\ell=r$.
+
+\paragraph{Enumeration and elimination.}
+Generate all decreasing eleven-term lists $h$ in $[0,10]$ of even
+sum satisfying
+$\sum_{i\le k}h_i\le k(k-1)+\sum_{i>k}\min(k,h_i)$
+for every $k$, necessary by counting incidences.
+For each choice of $N$ of size $r\ge3$, up to permutations of tied
+degrees, form the decreasing link profile $x$ by adding one to
+degrees in $N$ and adjoining $r$. For each $(x,r)$ store the largest
+$P$ and smallest $\ell$ obtained, denoted $P_x(r),\ell_x(r)$.
+There are $222070$ profiles. Put $m(x)=66-\sum_i x_i/2$.
+
+For a current set of profiles put
+\[
+ b(r,q)=\min\{m(y):r\in y,\ P_y(r)\ge q\},
+\]
+where the minimum of the empty set is taken as $1000$.
+For each entry $r\ge3$ of $x$ put
+\[
+ z_x(r)=\max\{L(r,\ell_x(r)),b(r,\tbinom r3-P_x(r))\}.
+\]
+For $r<3$ use simply $z_x(r)=11-r$.
+This bounds the opposite $d_B$ from below by the complementary
+signs in Lemma~\ref{lem:sign}. Profiles with all degrees below
+three need never be stored since they only occur across such
+low-degree entries and have $m\ge54$, too large to be a minimum.
+
+Delete simultaneously every profile with
+$m(x)+\sum_{r\in x}z_x(r)>252$, counting entries with multiplicity.
+No actual stored profile can be deleted, by induction.
+A direction minimizing $d_A$ also requires
+\[
+ m(x)+\sum_{r\in x}\max(m(x),z_x(r))\le252.
+\]
+The C++17 verifier \texttt{links.cpp} recomputes these bounds each pass.
+Run \texttt{make links} in the repository to compare with the saved log.
+The successive survivor counts are $179807,136370,130932$.
+The minima of the last left-hand side before the respective deletions
+are $250,251,254$, so the third pass leaves no possible minimizer. This contradicts the assumption and proves the
+claim since each blue triple is counted three times.
+\end{proof}
